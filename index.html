@@ -1,0 +1,1464 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول</title>
+  <meta name="title" content="جدول" />
+  <meta property="og:title" content="جدول" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --accent: #22d3ee;
+      --accent2: #6366f1;
+      --accent3: #ec4899;
+      --logo-bg: #0c1428;
+      --logo-border: rgba(34, 211, 238, 0.55);
+      --logo-text: #f8fafc;
+      --logo-crown-1: #67e8f9;
+      --logo-crown-2: #22d3ee;
+      --logo-crown-3: #6366f1;
+    }
+
+    * {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent2) 16%, transparent), transparent 40%),
+        radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 42%),
+        radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--accent3) 12%, transparent), transparent 45%),
+        var(--bg-dark);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .dynamic-logo-btn {
+      background: var(--logo-bg);
+      border: 1.5px solid var(--logo-border);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 28%, transparent);
+      transition: all 0.25s ease;
+    }
+
+    .dynamic-logo-btn:hover {
+      box-shadow: 0 4px 22px color-mix(in srgb, var(--accent) 45%, transparent);
+      transform: translateY(-1px);
+    }
+
+    .dynamic-logo-text {
+      color: var(--logo-text);
+      text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .neon-card {
+      background: linear-gradient(145deg, rgba(16, 23, 45, 0.94), rgba(8, 12, 26, 0.97));
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .neon-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      box-shadow: 0 14px 36px color-mix(in srgb, var(--accent) 14%, transparent);
+      transform: translateY(-2px);
+    }
+
+    .neon-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .neon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .placeholder-faded::placeholder {
+      color: rgba(148, 163, 184, 0.4);
+    }
+
+    .glass-modal {
+      background: rgba(5, 8, 18, 0.86);
+      backdrop-filter: blur(10px);
+    }
+
+    .shake-x {
+      animation: shakeX 0.32s ease-in-out;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .pop-in {
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 100% Silent Achievement Overlay Animations */
+    @keyframes achievePop {
+      0% { opacity: 0; transform: scale(0.72) translateY(20px); }
+      60% { opacity: 1; transform: scale(1.04) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes sparkleFloat {
+      0% { opacity: 0; transform: translateY(20px) scale(0.4) rotate(0deg); }
+      40% { opacity: 1; transform: translateY(-10px) scale(1.1) rotate(90deg); }
+      100% { opacity: 0; transform: translateY(-65px) scale(0.5) rotate(180deg); }
+    }
+
+    @keyframes radiantPulse {
+      0%, 100% { box-shadow: 0 0 35px rgba(250, 204, 21, 0.45), 0 0 75px color-mix(in srgb, var(--accent) 35%, transparent); }
+      50% { box-shadow: 0 0 60px rgba(250, 204, 21, 0.75), 0 0 110px color-mix(in srgb, var(--accent) 55%, transparent); }
+    }
+
+    .achieve-card {
+      animation: achievePop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, radiantPulse 2.2s ease-in-out infinite;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, transparent 100%);
+      animation: sparkleFloat 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bigXPop {
+      0% { opacity: 0; transform: scale(0.45); }
+      20% { opacity: 1; transform: scale(1.12); }
+      40% { transform: scale(0.96) translateX(-8px); }
+      60% { transform: scale(1.02) translateX(8px); }
+      80% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.15); }
+    }
+
+    .big-x-animate {
+      animation: bigXPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatScoreUp {
+      0% { opacity: 0; transform: translateY(10px) scale(0.7); }
+      25% { opacity: 1; transform: translateY(-6px) scale(1.12); }
+      100% { opacity: 0; transform: translateY(-54px) scale(0.95); }
+    }
+
+    .floating-score-badge {
+      position: fixed;
+      z-index: 65;
+      pointer-events: none;
+      animation: floatScoreUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 80%, transparent);
+    }
+
+    @keyframes scorePillPulse {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent); transform: scale(1); }
+      45% { box-shadow: 0 0 22px 4px color-mix(in srgb, var(--accent) 55%, transparent); transform: scale(1.07); }
+      100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+    }
+
+    .score-pill-pulse {
+      animation: scorePillPulse 0.48s ease-out;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #080c18; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- TOP HEADER: SINGLE HORIZONTAL LINE, COMPACT DYNAMIC LOGO + "جدول", ICON-ONLY CONTROLS -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060913]/92 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-nowrap items-center justify-between gap-2 overflow-x-auto px-3 py-2 sm:px-6">
+      <!-- Compact Dynamic Logo Badge + "جدول" Right Next To It -->
+      <button type="button" data-action="go-home" aria-label="الرئيسية - جدول" title="جدول" class="dynamic-logo-btn flex shrink-0 items-center gap-2 rounded-2xl px-2.5 py-1.5">
+        <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-black/25 border border-white/10">
+          <svg class="h-4 w-5" viewBox="0 0 36 22" fill="none">
+            <defs>
+              <linearGradient id="dynCrownGrad" x1="0" y1="0" x2="36" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" style="stop-color:var(--logo-crown-1)"/>
+                <stop offset="50%" style="stop-color:var(--logo-crown-2)"/>
+                <stop offset="100%" style="stop-color:var(--logo-crown-3)"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 17L2 6L10.5 11.5L18 3L25.5 11.5L34 6L32 17H4Z" fill="url(#dynCrownGrad)" stroke="var(--logo-text)" stroke-opacity="0.7" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="2" cy="5" r="2" fill="var(--logo-crown-1)"/>
+            <circle cx="18" cy="2.5" r="2.2" fill="var(--logo-text)"/>
+            <circle cx="34" cy="5" r="2" fill="var(--logo-crown-1)"/>
+            <rect x="4" y="17.5" width="28" height="3" rx="1.5" fill="var(--logo-crown-2)"/>
+          </svg>
+        </span>
+        <span class="dynamic-logo-text text-base font-black tracking-tight sm:text-lg">جدول</span>
+      </button>
+
+      <!-- Single-line Icon Controls (Icon-Only, NO text labels) -->
+      <div class="flex shrink-0 flex-nowrap items-center gap-2">
+        <!-- Coins Pill -->
+        <button type="button" data-action="open-modal" data-modal="shopModal" class="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border border-amber-400/40 bg-amber-500/10 px-3 text-sm font-extrabold text-amber-300 hover:bg-amber-500/20 transition" aria-label="الكوينز" title="الكوينز">
+          <svg class="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="10" fill="#F59E0B"/>
+            <circle cx="12" cy="12" r="7.5" fill="#FDE68A" opacity="0.35"/>
+            <path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span id="coinsDisplay">10</span>
+        </button>
+
+        <!-- Shop Button: Shopping Cart SVG Icon ONLY -->
+        <button type="button" data-action="open-modal" data-modal="shopModal" aria-label="المتجر" title="المتجر" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-fuchsia-400/40 bg-fuchsia-500/15 text-fuchsia-200 hover:bg-fuchsia-500/25 transition">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2 3h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.4-1.1L21.5 7H6"/>
+          </svg>
+        </button>
+
+        <!-- Sound Toggle Button: Modern Speaker SVG Icon ONLY -->
+        <button type="button" id="soundToggleBtn" data-action="toggle-sound" aria-label="الصوت" title="الصوت" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-slate-700 bg-slate-900/95 text-cyan-200 hover:border-cyan-400/60 transition"></button>
+
+        <!-- Profile Button: Circular Avatar SVG Icon ONLY -->
+        <button type="button" data-action="open-modal" data-modal="profileModal" aria-label="الملف الشخصي" title="الملف الشخصي" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 bg-slate-900/95 transition overflow-hidden" style="border-color: var(--accent);">
+          <span id="headerAvatar" class="flex h-full w-full items-center justify-center"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 whitespace-nowrap rounded-2xl border border-cyan-400/50 bg-slate-950/95 px-5 py-2.5 text-xs sm:text-sm font-bold text-cyan-200 shadow-[0_0_25px_rgba(34,211,238,0.28)]"></div>
+
+  <!-- BIG RED X OVERLAY ON 5TH MISTAKE -->
+  <div id="bigRedXOverlay" class="pointer-events-none fixed inset-0 z-[70] hidden items-center justify-center bg-rose-950/35 backdrop-blur-[2px]">
+    <div id="bigRedXIcon" class="flex h-44 w-44 items-center justify-center rounded-full border-4 border-rose-500/80 bg-rose-600/25 text-8xl font-black text-rose-400 shadow-[0_0_60px_rgba(244,63,94,0.65)]">
+      ✕
+    </div>
+  </div>
+
+  <!-- 100% SILENT "مختم الجدول" ACHIEVEMENT OVERLAY (ZERO AUDIO/MUSIC) -->
+  <div id="masterAchievementOverlay" data-action="dismiss-achievement" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 cursor-pointer">
+    <div class="achieve-card relative w-full max-w-md overflow-hidden rounded-[2rem] border-2 border-amber-300/80 bg-gradient-to-b from-[#1a1306] via-[#0c1021] to-[#130d05] p-8 text-center space-y-4">
+      <span class="sparkle-dot" style="top:18%; left:14%; animation-delay:0s;"></span>
+      <span class="sparkle-dot" style="top:24%; right:16%; animation-delay:0.4s;"></span>
+      <span class="sparkle-dot" style="bottom:22%; left:22%; animation-delay:0.8s;"></span>
+      <span class="sparkle-dot" style="bottom:18%; right:20%; animation-delay:1.2s;"></span>
+      <span class="sparkle-dot" style="top:50%; left:8%; animation-delay:1.6s;"></span>
+      <span class="sparkle-dot" style="top:46%; right:10%; animation-delay:2.0s;"></span>
+
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300/70 bg-amber-500/20 text-4xl shadow-[0_0_30px_rgba(251,191,36,0.5)]">
+        👑
+      </div>
+      <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-yellow-400 to-amber-200">
+        👑 مختم الجدول 👑
+      </h2>
+      <p class="text-sm sm:text-base font-bold leading-relaxed text-amber-100/90">
+        إنجاز أسطوري! لقد امتلكت كل شيء في لعبة جدول بنجاح
+      </p>
+      <div class="pt-1 text-[11px] font-bold text-slate-400">اضغط في أي مكان للإغلاق</div>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-6xl px-3 py-6 sm:px-6">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="homeView" class="space-y-6">
+      <!-- Welcoming Description + Single-Line Mode Selector + Dynamic Mode Description -->
+      <div class="neon-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm sm:text-base font-bold leading-relaxed text-slate-100">
+            مرحباً بك في <span class="font-black" style="color: var(--accent);">جدول</span> — عالم التحديات والترتيب والتجمعات!
+          </p>
+          <span id="homeMasterBadge" class="hidden shrink-0 rounded-full border border-amber-300/60 bg-amber-500/20 px-3 py-1 text-xs font-black text-amber-200">👑 مختم الجدول</span>
+        </div>
+
+        <!-- Single-Line Mode Selector Bar -->
+        <div class="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pt-1">
+          <div class="flex shrink-0 flex-nowrap items-center gap-1.5 rounded-2xl border border-slate-800 bg-slate-950/80 p-1">
+            <button type="button" id="homeSoloBtn" data-action="set-play-mode" data-mode="solo" class="whitespace-nowrap rounded-xl border border-cyan-400/40 bg-cyan-500/20 px-3.5 py-1.5 text-xs font-extrabold text-cyan-200 transition">
+              فردي
+            </button>
+            <button type="button" id="homeMultiLocalBtn" data-action="set-play-mode" data-mode="multi-local" class="whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-slate-400 hover:text-white transition">
+              جماعي
+            </button>
+            <button type="button" id="homeMultiOnlineBtn" data-action="set-play-mode" data-mode="multi-online" class="whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-slate-400 hover:text-white transition">
+              طور الأونلاين
+            </button>
+          </div>
+          <button type="button" id="homeCopyInviteBtn" data-action="copy-invite" class="hidden shrink-0 whitespace-nowrap rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3 py-1.5 text-xs font-extrabold text-cyan-200">
+            نسخ رابط الغرفة
+          </button>
+        </div>
+
+        <!-- Dynamic Mode Description Box -->
+        <div id="modeDescriptionBox" class="rounded-2xl border border-slate-800/90 bg-slate-950/70 px-4 py-3 transition-all duration-200">
+          <div class="flex items-center gap-2 text-xs font-black" style="color: var(--accent);">
+            <span id="modeDescIcon">🎯</span>
+            <span id="modeDescTitle">الطور الفردي</span>
+          </div>
+          <p id="modeDescText" class="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-slate-300">
+            اختبر معلوماتك لوحدك في قوائم التوب 10 والأطوار المختلفة، اجمع النقاط وحوّلها لكوينز.
+          </p>
+        </div>
+      </div>
+
+      <!-- Exact 6 Sections Order (NO numeric counts, NO "مجاني" badge) -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- 1. توب 10 ألعاب الفيديو -->
+        <button type="button" data-action="open-section" data-section="games" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-3xl">🎮</div>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-cyan-300 transition">توب 10 ألعاب الفيديو</h2>
+            <p class="mt-1 text-xs text-slate-400">قوائم ألعاب بمصادر موثّقة • فردي وجماعي • حظ عشوائي</p>
+          </div>
+        </button>
+
+        <!-- 2. توب 10 الأنمي -->
+        <button type="button" data-action="open-section" data-section="anime" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/10 text-3xl">⚔️</div>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-purple-300 transition">توب 10 الأنمي</h2>
+            <p class="mt-1 text-xs text-slate-400">قوائم أنمي بمصادر موثّقة • فردي وجماعي • حظ عشوائي</p>
+          </div>
+        </button>
+
+        <!-- 3. مين برا السالفة -->
+        <button type="button" data-action="open-outsider" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-3xl">🕵️</div>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-emerald-300 transition">مين برا السالفة</h2>
+            <p class="mt-1 text-xs text-slate-400">نفس الجهاز أو أونلاين • نقاش وتصويت • فرصة الإمبوستر</p>
+          </div>
+        </button>
+
+        <!-- 4. أسئلة متنوعة (Locked: ~~30~~ 20 coins) -->
+        <button type="button" data-action="open-trivia" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/10 text-3xl">🧠</div>
+            <span id="triviaBadge" class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-xs font-extrabold text-amber-300">
+              <span class="line-through text-slate-400 ml-1">30</span> 20 🪙
+            </span>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-amber-300 transition">أسئلة متنوعة</h2>
+            <p class="mt-1 text-xs text-slate-400">كرة القدم • السياحة • التاريخ</p>
+          </div>
+        </button>
+
+        <!-- 5. توب 10 المسلسلات (Locked: 15 coins) -->
+        <button type="button" data-action="open-series" class="neon-card group flex flex-col justify-between rounded-3xl p-5 text-right">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-pink-400/30 bg-pink-500/10 text-3xl">🎬</div>
+            <span id="seriesBadge" class="rounded-xl border border-pink-400/40 bg-pink-500/15 px-2.5 py-1 text-xs font-extrabold text-pink-300">
+              15 🪙
+            </span>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-white group-hover:text-pink-300 transition">توب 10 المسلسلات</h2>
+            <p class="mt-1 text-xs text-slate-400">مسلسلات وشخصيات بمصادر IMDb و Rotten Tomatoes</p>
+          </div>
+        </button>
+
+        <!-- 6. أفهمني (Disabled - قريباً) -->
+        <div class="neon-card flex flex-col justify-between rounded-3xl p-5 text-right opacity-75 cursor-not-allowed">
+          <div class="flex items-start justify-between">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-700 bg-slate-800/70 text-3xl">💡</div>
+            <span class="rounded-xl border border-slate-600 bg-slate-800 px-3 py-1 text-xs font-extrabold text-slate-300">قريباً</span>
+          </div>
+          <div class="mt-5">
+            <h2 class="text-xl font-black text-slate-300">أفهمني</h2>
+            <p class="mt-1 text-xs text-slate-500">طور جديد قادم قريباً</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Small Bottom Feedback Button -->
+      <div class="pt-2 text-center">
+        <button type="button" data-action="open-modal" data-modal="feedbackModal" class="inline-flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/75 px-4 py-2 text-xs font-bold text-slate-400 hover:border-cyan-400/40 hover:text-cyan-200 transition">
+          <span>✉️</span>
+          <span>إضافاتكم وملاحظاتكم</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TOP 10 LISTS VIEW ==================== -->
+    <section id="listsView" class="hidden space-y-5">
+      <div class="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pb-1">
+        <div class="flex shrink-0 items-center gap-2">
+          <button type="button" data-action="go-home" class="shrink-0 whitespace-nowrap rounded-2xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 hover:border-cyan-400 transition sm:text-sm">
+            ← رجوع
+          </button>
+          <h2 id="listsSectionTitle" class="whitespace-nowrap text-lg font-black text-white sm:text-2xl"></h2>
+        </div>
+      </div>
+
+      <!-- Prominent Featured Random Luck Button -->
+      <button type="button" data-action="random-luck" class="neon-btn group flex w-full items-center justify-between gap-3 rounded-3xl px-5 py-4 text-right text-slate-950 shadow-lg">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-950/20 text-2xl transition-transform group-hover:rotate-12">🎲</span>
+          <div>
+            <div class="text-base sm:text-lg font-black">الحظ العشوائي</div>
+            <div class="text-xs font-bold text-slate-900/80">اختر قائمة توب 10 عشوائية وابدأ التحدي فوراً</div>
+          </div>
+        </div>
+        <span class="shrink-0 rounded-2xl bg-slate-950/20 px-3.5 py-1.5 text-xs font-black">ابدأ ←</span>
+      </button>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-cyan-500/25 bg-cyan-950/20 p-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="filterAllBtn" data-action="set-list-filter" data-filter="all" class="rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3 py-1.5 text-xs font-extrabold text-cyan-200">الكل</button>
+          <button type="button" id="filterOpenBtn" data-action="set-list-filter" data-filter="open" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-slate-300">المفتوحة</button>
+          <button type="button" id="filterShopBtn" data-action="set-list-filter" data-filter="shop" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-slate-300">قوائم المتجر</button>
+        </div>
+        <span id="listsModeBadge" class="text-xs font-bold text-slate-300">الوضع: فردي</span>
+      </div>
+
+      <!-- Lists Grid -->
+      <div id="listsGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ==================== TOP 10 GAMEPLAY VIEW ==================== -->
+    <section id="top10GameView" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-800 bg-slate-900/85 p-4">
+        <div class="flex items-center gap-3">
+          <button type="button" data-action="back-to-lists" class="rounded-2xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-bold text-slate-200 hover:border-cyan-400 transition">
+            ← القوائم
+          </button>
+          <span id="activeListEmoji" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/40 bg-cyan-500/15 text-2xl shadow-[0_0_16px_rgba(34,211,238,0.25)]">🎮</span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="activeListTitle" class="text-base sm:text-xl font-black text-white"></h2>
+              <span id="activeSourceBadge" class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300"></span>
+            </div>
+            <p id="activeTurnInfo" class="text-xs font-bold text-cyan-300 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- 5 Mistake Lives (❌) -->
+          <div id="xMarksContainer" class="flex items-center gap-1 rounded-2xl border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-sm font-black"></div>
+          <div id="roundScorePill" class="rounded-2xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-sm font-black text-cyan-300">
+            النقاط: <span id="roundScoreDisplay">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi Scoreboard (each player has 5 mistakes) -->
+      <div id="multiScoreboard" class="hidden grid-cols-2 gap-3 rounded-2xl border border-purple-500/30 bg-slate-900/75 p-3">
+        <div id="p1Card" class="rounded-xl border border-cyan-400/40 bg-slate-950/75 p-3 text-center">
+          <div class="text-xs text-slate-400">اللاعب 1 (أخطاء: <span id="p1Mistakes">0</span>/5)</div>
+          <div id="p1Score" class="text-xl font-black text-cyan-300">0</div>
+        </div>
+        <div id="p2Card" class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 text-center">
+          <div class="text-xs text-slate-400">اللاعب 2 (أخطاء: <span id="p2Mistakes">0</span>/5)</div>
+          <div id="p2Score" class="text-xl font-black text-purple-300">0</div>
+        </div>
+      </div>
+
+      <!-- Input Form -->
+      <form id="guessForm" class="flex flex-col gap-2.5 sm:flex-row">
+        <input
+          id="guessInput"
+          type="text"
+          autocomplete="off"
+          placeholder="اكتب هنا..."
+          class="placeholder-faded flex-1 rounded-2xl border border-slate-700 bg-slate-900/95 px-4 py-3.5 text-base font-bold text-white outline-none focus:border-cyan-400 transition"
+        />
+        <button type="submit" class="neon-btn rounded-2xl px-7 py-3.5 text-base font-black text-slate-950">
+          تأكيد
+        </button>
+        <button type="button" data-action="reveal-list" class="rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3.5 text-sm font-bold text-slate-300 hover:border-amber-400 hover:text-amber-200 transition">
+          كشف القائمة
+        </button>
+      </form>
+
+      <!-- 10 Ranked Slots -->
+      <div id="slotsContainer" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+
+      <!-- Round Summary -->
+      <div id="roundSummaryCard" class="hidden rounded-3xl border border-emerald-400/40 bg-emerald-950/25 p-5 text-center space-y-3">
+        <h3 id="summaryTitle" class="text-2xl font-black text-emerald-300"></h3>
+        <p id="summaryDetails" class="text-sm text-slate-200"></p>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+          <button type="button" data-action="restart-top10" class="neon-btn rounded-2xl px-5 py-2.5 text-sm font-black text-slate-950">إعادة المحاولة</button>
+          <button type="button" data-action="random-luck" class="rounded-2xl border border-cyan-400/50 bg-cyan-500/20 px-5 py-2.5 text-sm font-black text-cyan-200 hover:bg-cyan-500/30 transition">🎲 جولة عشوائية أخرى</button>
+          <button type="button" data-action="back-to-lists" class="rounded-2xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-bold text-white">اختيار قائمة أخرى</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MIN BARA AL SALFA VIEW ==================== -->
+    <section id="outsiderView" class="hidden space-y-5">
+      <div class="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto">
+        <div class="flex shrink-0 items-center gap-2">
+          <button type="button" data-action="go-home" class="shrink-0 whitespace-nowrap rounded-2xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 hover:border-cyan-400 transition sm:text-sm">
+            ← رجوع
+          </button>
+          <h2 class="whitespace-nowrap text-lg font-black text-white sm:text-2xl">مين برا السالفة</h2>
+        </div>
+        <div class="flex shrink-0 flex-nowrap items-center gap-1.5">
+          <button type="button" id="outLocalBtn" data-action="set-outsider-mode" data-mode="local" class="whitespace-nowrap rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3 py-1.5 text-xs font-extrabold text-cyan-200">نفس الجهاز</button>
+          <button type="button" id="outOnlineBtn" data-action="set-outsider-mode" data-mode="online" class="whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-slate-300">أونلاين</button>
+        </div>
+      </div>
+
+      <!-- Setup -->
+      <div id="outsiderSetup" class="neon-card rounded-3xl p-5 space-y-5">
+        <div id="outsiderOnlineBox" class="hidden rounded-2xl border border-cyan-500/35 bg-cyan-950/25 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="text-cyan-200">رمز الغرفة: <strong id="outsiderRoomCode" class="text-white"></strong></span>
+          <button type="button" data-action="copy-outsider-link" class="rounded-xl bg-cyan-400 px-3.5 py-1.5 font-black text-slate-950">نسخ الرابط</button>
+        </div>
+
+        <div>
+          <label class="block text-sm font-extrabold text-slate-200 mb-2">اختر التصنيف</label>
+          <div id="outsiderCategoriesGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-extrabold text-slate-200">أسماء اللاعبين (3 لاعبين على الأقل)</label>
+            <button type="button" data-action="add-player" class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-emerald-300 hover:bg-emerald-500/25">
+              + إضافة لاعب
+            </button>
+          </div>
+          <div id="playersInputsList" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+        </div>
+
+        <button type="button" data-action="start-outsider" class="neon-btn w-full rounded-2xl py-3.5 text-base font-black text-slate-950">
+          ابدأ الجولة
+        </button>
+      </div>
+
+      <!-- Role Reveal -->
+      <div id="outsiderReveal" class="hidden neon-card rounded-3xl p-6 text-center space-y-5">
+        <p class="text-xs font-bold text-slate-400">مرّر الجهاز إلى</p>
+        <h3 id="revealPlayerName" class="text-3xl font-black text-cyan-300"></h3>
+        <div class="mx-auto max-w-md rounded-3xl border border-slate-700 bg-slate-950/80 p-6 space-y-2">
+          <p class="text-sm text-slate-400">اضغط لإظهار دورك السري</p>
+          <div id="revealSecretContent" class="hidden space-y-2 pt-2">
+            <div id="revealRoleBadge" class="text-2xl font-black"></div>
+            <div id="revealWordText" class="text-lg font-bold text-slate-200"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button type="button" data-action="toggle-reveal" class="rounded-2xl border border-cyan-400/50 bg-cyan-500/20 px-6 py-3 text-sm font-black text-cyan-200">إظهار / إخفاء</button>
+          <button type="button" data-action="next-reveal" class="neon-btn rounded-2xl px-6 py-3 text-sm font-black text-slate-950">التالي</button>
+        </div>
+      </div>
+
+      <!-- Discussion -->
+      <div id="outsiderDiscuss" class="hidden neon-card rounded-3xl p-6 text-center space-y-5">
+        <span class="inline-block rounded-full border border-purple-400/40 bg-purple-500/15 px-4 py-1 text-xs font-extrabold text-purple-200">
+          مرحلة النقاش — سؤال <span id="qaIndex">1</span> من <span id="qaTotal">1</span>
+        </span>
+        <h3 id="qaPromptText" class="text-2xl sm:text-3xl font-black text-white"></h3>
+        <p class="text-xs text-slate-400">لن يُفتح التصويت إلا بعد انتهاء دورة الأسئلة كاملة بين جميع اللاعبين.</p>
+        <button type="button" id="nextQaBtn" data-action="advance-qa" class="neon-btn rounded-2xl px-8 py-3 text-base font-black text-slate-950">السؤال التالي</button>
+      </div>
+
+      <!-- Voting -->
+      <div id="outsiderVote" class="hidden neon-card rounded-3xl p-6 space-y-5">
+        <div class="text-center">
+          <h3 class="text-2xl font-black text-white">التصويت</h3>
+          <p id="voterPrompt" class="mt-1 text-sm font-bold text-cyan-300"></p>
+        </div>
+        <div id="voteCandidatesGrid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+      </div>
+
+      <!-- Imposter Last-Chance Guess -->
+      <div id="outsiderBonus" class="hidden neon-card rounded-3xl p-6 space-y-5">
+        <div class="text-center space-y-1">
+          <span class="rounded-full bg-rose-500/20 border border-rose-400/40 px-3 py-1 text-xs font-extrabold text-rose-300">فرصة الإمبوستر</span>
+          <h3 class="text-2xl font-black text-white">اختر الكلمة الصحيحة من بين 10 خيارات</h3>
+          <p id="voteResultSummary" class="text-sm text-slate-300"></p>
+        </div>
+        <div id="bonusChoicesGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-5"></div>
+        <div class="text-center">
+          <button type="button" data-action="confirm-bonus" class="neon-btn rounded-2xl px-10 py-3 text-base font-black text-slate-950">تم</button>
+        </div>
+      </div>
+
+      <!-- Outsider Summary -->
+      <div id="outsiderEnd" class="hidden neon-card rounded-3xl p-6 text-center space-y-4">
+        <h3 id="outsiderEndTitle" class="text-2xl font-black text-emerald-300"></h3>
+        <p id="outsiderEndDesc" class="text-sm text-slate-200"></p>
+        <div id="outsiderScoresList" class="mx-auto max-w-md space-y-2 text-right"></div>
+        <button type="button" data-action="reset-outsider" class="neon-btn rounded-2xl px-7 py-3 text-sm font-black text-slate-950">جولة جديدة</button>
+      </div>
+    </section>
+
+    <!-- ==================== TRIVIA VIEW ==================== -->
+    <section id="triviaView" class="hidden space-y-5">
+      <div class="flex items-center gap-3">
+        <button type="button" data-action="go-home" class="rounded-2xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-bold text-slate-200 hover:border-cyan-400 transition">← رجوع</button>
+        <h2 class="text-2xl font-black text-white">أسئلة متنوعة</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <button type="button" data-action="start-trivia" data-topic="football" class="neon-card rounded-3xl p-5 text-right">
+          <div class="text-3xl">⚽</div>
+          <h3 class="mt-3 text-lg font-black text-white">كرة القدم</h3>
+        </button>
+        <button type="button" data-action="start-trivia" data-topic="tourism" class="neon-card rounded-3xl p-5 text-right">
+          <div class="text-3xl">🗺️</div>
+          <h3 class="mt-3 text-lg font-black text-white">السياحة</h3>
+        </button>
+        <button type="button" data-action="start-trivia" data-topic="history" class="neon-card rounded-3xl p-5 text-right">
+          <div class="text-3xl">🏛️</div>
+          <h3 class="mt-3 text-lg font-black text-white">التاريخ</h3>
+        </button>
+      </div>
+
+      <div id="triviaCard" class="hidden neon-card rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold text-amber-300">
+          <span id="triviaProgress">سؤال 1</span>
+          <span>النقاط: <span id="triviaScore">0</span></span>
+        </div>
+        <h3 id="triviaQuestion" class="text-xl font-black text-white"></h3>
+        <div id="triviaOptions" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PROFILE MODAL ==================== -->
+  <div id="profileModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-lg rounded-3xl border border-cyan-400/35 bg-[#0b1021] p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h3 class="text-xl font-black text-white">الملف الشخصي</h3>
+          <span id="profileMasterBadge" class="hidden rounded-full border border-amber-300/60 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-black text-amber-200">👑 مختم الجدول</span>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="profileModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300">✕</button>
+      </div>
+
+      <div class="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+        <div id="modalAvatarPreview" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 overflow-hidden" style="border-color: var(--accent);"></div>
+        <div class="flex-1 space-y-1.5">
+          <label class="block text-xs font-bold text-slate-400">الاسم</label>
+          <input id="profileNameInput" type="text" placeholder="لاعب جدول" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-bold text-white outline-none focus:border-cyan-400" />
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-extrabold text-slate-300">اختر صورة الملف الشخصي أو الوسام</div>
+        <div id="profileAvatarsGrid" class="grid grid-cols-5 gap-2"></div>
+      </div>
+
+      <!-- Manual Email / Password Auth ONLY (NO Google Sign-In) -->
+      <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-extrabold text-cyan-300">تسجيل حساب / دخول بالبريد الإلكتروني</span>
+          <span id="profileEmailBadge" class="text-[11px] font-bold text-slate-400"></span>
+        </div>
+        <input id="authEmailInput" type="email" placeholder="البريد الإلكتروني" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-400" />
+        <input id="authPasswordInput" type="password" placeholder="كلمة المرور" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-400" />
+        <div class="flex gap-2">
+          <button type="button" data-action="register-account" class="neon-btn flex-1 rounded-xl py-2.5 text-sm font-black text-slate-950">إنشاء حساب</button>
+          <button type="button" data-action="login-account" class="flex-1 rounded-xl border border-cyan-400/50 bg-cyan-500/15 py-2.5 text-sm font-bold text-cyan-200">تسجيل دخول</button>
+        </div>
+      </div>
+
+      <button type="button" data-action="save-profile" class="neon-btn w-full rounded-2xl py-3 text-sm font-black text-slate-950">حفظ التعديلات</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHOP MODAL ==================== -->
+  <div id="shopModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-2xl rounded-3xl border border-fuchsia-400/40 bg-[#0b1021] p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-[0_0_40px_rgba(168,85,247,0.18)]">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 to-fuchsia-400">المتجر</h3>
+          <p class="text-xs text-slate-400">رصيدك: <span id="shopCoinsText" class="font-extrabold text-amber-300">10</span> 🪙</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="shopModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300">✕</button>
+      </div>
+
+      <!-- 100% Completion Progress Bar -->
+      <div class="rounded-2xl border border-amber-400/30 bg-amber-950/20 p-3 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span class="text-amber-200">تقدم التختيم (مختم الجدول)</span>
+          <span id="completionProgressText" class="text-amber-300">0 / 0</span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-900">
+          <div id="completionProgressBar" class="h-full rounded-full bg-gradient-to-l from-amber-300 via-yellow-400 to-amber-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Shop Tabs (NO بطاقات المساعدة) -->
+      <div class="flex flex-nowrap gap-1.5 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/90 p-1">
+        <button type="button" id="shopTabThemes" data-action="set-shop-tab" data-tab="themes" class="flex-1 whitespace-nowrap rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/50 px-3 py-2 text-xs font-extrabold text-fuchsia-200">ثيمات النيون</button>
+        <button type="button" id="shopTabLists" data-action="set-shop-tab" data-tab="lists" class="flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-extrabold text-slate-400 hover:text-white">قوائم توب 10</button>
+        <button type="button" id="shopTabOutsider" data-action="set-shop-tab" data-tab="outsider" class="flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-extrabold text-slate-400 hover:text-white">تصنيفات برا السالفة</button>
+        <button type="button" id="shopTabAvatars" data-action="set-shop-tab" data-tab="avatars" class="flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-extrabold text-slate-400 hover:text-white">صور وأوسمة</button>
+      </div>
+
+      <div id="shopTabContent" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FEEDBACK MODAL ==================== -->
+  <div id="feedbackModal" class="glass-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="pop-in w-full max-w-md rounded-3xl border border-slate-700 bg-[#0b1021] p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-white">إضافاتكم وملاحظاتكم</h3>
+        <button type="button" data-action="close-modal" data-modal="feedbackModal" class="rounded-xl bg-slate-800 px-3 py-1 text-sm font-bold text-slate-300">✕</button>
+      </div>
+      <p class="text-xs leading-relaxed text-slate-400">شاركنا اقتراحاتك أو افتح رابط Google Forms المخصص لإرسالها مباشرة.</p>
+      <input id="googleFormUrlInput" type="url" placeholder="رابط Google Forms (اختياري)" class="placeholder-faded w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-cyan-200 outline-none focus:border-cyan-400" />
+      <a id="googleFormLink" href="https://docs.google.com/forms" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/10 py-2 text-xs font-extrabold text-cyan-200 hover:bg-cyan-500/20 transition">
+        <span>فتح نموذج Google Forms</span>
+        <span>↗</span>
+      </a>
+      <textarea id="feedbackText" rows="4" placeholder="اكتب هنا..." class="placeholder-faded w-full rounded-2xl border border-slate-700 bg-slate-950 p-3 text-sm text-white outline-none focus:border-cyan-400"></textarea>
+      <button type="button" data-action="submit-feedback" class="neon-btn w-full rounded-2xl py-3 text-sm font-black text-slate-950">إرسال الملاحظة</button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 100% HALAL DRY AUDIO (WEB AUDIO API — ZERO MUSIC)
+       ============================================================ */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    const SPEAKER_ON_SVG = `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+    const SPEAKER_OFF_SVG = `<svg class="h-5 w-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playClickSfx() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(580, ctx.currentTime);
+        gain.gain.setValueAtTime(0.045, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.028);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.03);
+      } catch (_) {}
+    }
+
+    function playCorrectSfx() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(980, ctx.currentTime);
+        gain.gain.setValueAtTime(0.09, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.095);
+      } catch (_) {}
+    }
+
+    function playWrongSfx() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        [0, 0.09].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(145, ctx.currentTime + offset);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.06);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.065);
+        });
+      } catch (_) {}
+    }
+
+    function playBigWrongSfx() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        [0, 0.16].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(115, ctx.currentTime + offset);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.14);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.145);
+        });
+      } catch (_) {}
+    }
+
+    function playFullWinSfx() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        [0, 0.09, 0.18].forEach((offset, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1040 + i * 60, ctx.currentTime + offset);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.075);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.08);
+        });
+      } catch (_) {}
+    }
+
+    function renderSoundIcon() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.innerHTML = soundEnabled ? SPEAKER_ON_SVG : SPEAKER_OFF_SVG;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      renderSoundIcon();
+      if (soundEnabled) playClickSfx();
+      showToast(soundEnabled ? 'تم تشغيل الصوت' : 'تم كتم الصوت');
+    }
+
+    /* ============================================================
+       2. TOP 10 DATABASE (70 GAMES + 70 ANIME + 15 SERIES)
+       ============================================================ */
+    function mkList(id, title, source, price, shopOnly, rawItems) {
+      return {
+        id,
+        title,
+        source,
+        price,
+        shopOnly,
+        items: rawItems.map((entry) => {
+          const parts = entry.split('|');
+          return { name: parts[0], aliases: parts };
+        })
+      };
+    }
+
+    const GAMES_LISTS = [
+      // --- 65 FREE GAMES LISTS ---
+      mkList('g1', 'أفضل شخصيات في عالم الألعاب', 'IGN', 0, false, [
+        'آرثر مورغان|Arthur Morgan|ارثر مورقان|ارثر مورقن|ارثر|arthur', 'كريتوس|Kratos|كراتوس', 'جيرالت|Geralt|جيرالت من ريفيا', 'ماستر شيف|Master Chief', 'ليون كينيدي|Leon Kennedy|ليون|leon',
+        'إلي|Ellie|الي', 'جويل|Joel', 'ناثان دريك|Nathan Drake|نيثن دريك|نيت دريك|نيتريك|natedrake|nathandrake', 'سوليد سنيك|Solid Snake|سنيك', 'ماريو|Mario'
+      ]),
+      mkList('g2', 'أفضل ألعاب في التاريخ', 'Metacritic', 0, false, [
+        'زيلدا أوكارينا أوف تايم|Ocarina of Time|زيلدا', 'ريد ديد ردمبشن 2|Red Dead Redemption 2|RDR2', 'ذا ويتشر 3|The Witcher 3|ويتشر 3', 'إلدن رينغ|Elden Ring', 'قراند 5|GTA V|GTA 5',
+        'زيلدا نفس البرية|Breath of the Wild', 'بالدورز غيت 3|Baldur Gate 3|BG3', 'بورتال 2|Portal 2', 'ميتال غير سوليد 3|Metal Gear Solid 3', 'غاد أوف وور|God of War'
+      ]),
+      mkList('g3', 'ترتيب شخصيات ريزدنت إيفل 🧟', 'IGN', 0, false, [
+        'ليون كينيدي|Leon Kennedy|ليون', 'جيل فالنتاين|Jill Valentine|جيل', 'كلير ريدفيلد|Claire Redfield|كلير', 'كريس ريدفيلد|Chris Redfield|كريس', 'ألبرت ويسكر|Albert Wesker|ويسكر',
+        'إيدا وونغ|Ada Wong|ايدا', 'إيثان وينترز|Ethan Winters|ايثان', 'ريبيكا تشامبرز|Rebecca Chambers|ريبيكا', 'باري بورتون|Barry Burton|باري', 'كارلوس أوليفييرا|Carlos Oliveira|كارلوس'
+      ]),
+      mkList('g4', 'ترتيب شخصيات ريد ديد', 'IGN', 0, false, [
+        'آرثر مورغان|Arthur Morgan|ارثر', 'جون مارستون|John Marston|جون', 'داتش فان دير ليند|Dutch|داتش', 'سادي أدلر|Sadie Adler|سادي', 'تشارلز سميث|Charles Smith|تشارلز',
+        'هوسيا ماثيوز|Hosea|هوسيا', 'أبيغيل مارستون|Abigail|ابيغيل', 'جاك مارستون|Jack Marston|جاك', 'بيل ويليامسون|Bill Williamson|بيل', 'مايكا بيل|Micah Bell|مايكا'
+      ]),
+      mkList('g5', 'ألعاب الفائزة بجائزة لعبة السنة', 'The Game Awards', 0, false, [
+        'إلدن رينغ|Elden Ring', 'بالدورز غيت 3|Baldurs Gate 3', 'أسترو بوت|Astro Bot', 'إت تيكس تو|It Takes Two', 'ذا لاست أوف أس 2|The Last of Us Part 2',
+        'سيكيرو|Sekiro', 'غاد أوف وور|God of War', 'زيلدا نفس البرية|Breath of the Wild', 'أوفرواتش|Overwatch', 'ذا ويتشر 3|The Witcher 3'
+      ]),
+      mkList('g6', 'أفضل ألعاب الإندي', 'Metacritic', 0, false, [
+        'هولو نايت|Hollow Knight', 'سيلست|Celeste', 'هاديس|Hades', 'ستاردو فالي|Stardew Valley', 'أندرتيل|Undertale',
+        'ديد سيلز|Dead Cells', 'أوتر وايلدز|Outer Wilds', 'كاب هيد|Cuphead', 'بولاترو|Balatro', 'فامباير سرفايفرز|Vampire Survivors'
+      ]),
+      mkList('g7', 'أفضل ألعاب العالم المفتوح', 'IGN', 0, false, [
+        'ريد ديد ردمبشن 2|RDR2', 'زيلدا نفس البرية|Breath of the Wild', 'ذا ويتشر 3|The Witcher 3', 'إلدن رينغ|Elden Ring', 'قراند 5|GTA 5',
+        'سكايرم|Skyrim', 'غوست أوف تسوشيما|Ghost of Tsushima', 'سايبربانك 2077|Cyberpunk 2077', 'سبايدرمان|Spider-Man', 'هورايزون زيرو دون|Horizon Zero Dawn'
+      ]),
+      mkList('g8', 'أفضل ألعاب سولز', 'IGN', 0, false, [
+        'إلدن رينغ|Elden Ring', 'بلودبورن|Bloodborne', 'دارك سولز 3|Dark Souls 3', 'سيكيرو|Sekiro', 'دارك سولز 1|Dark Souls',
+        'ديمونز سولز|Demons Souls', 'لايز أوف بي|Lies of P', 'نيوه 2|Nioh 2', 'دارك سولز 2|Dark Souls 2', 'لوردز أوف ذا فولن|Lords of the Fallen'
+      ]),
+      mkList('g9', 'أفضل ألعاب الرعب 🧟', 'Metacritic', 0, false, [
+        'ريزدنت إيفل 2|Resident Evil 2|RE2', 'سايلنت هيل 2|Silent Hill 2', 'ريزدنت إيفل 4|Resident Evil 4|RE4', 'أوت لاست|Outlast', 'ديد سبيس|Dead Space',
+        'أمنيجيا|Amnesia', 'إلين أيزوليشن|Alien Isolation', 'ريزدنت إيفل 7|Resident Evil 7|RE7', 'ألان ويك 2|Alan Wake 2', 'فيزموفوبيا|Phasmophobia'
+      ]),
+      mkList('g10', 'أفضل ألعاب الأكشن والمغامرات', 'IGN', 0, false, [
+        'غاد أوف وور|God of War', 'ذا لاست أوف أس|The Last of Us', 'أنشارتد 4|Uncharted 4', 'باتمان أركام سيتي|Batman Arkham City', 'زيلدا دموع المملكة|Tears of the Kingdom',
+        'غوست أوف تسوشيما|Ghost of Tsushima', 'سبايدرمان 2|Spider-Man 2', 'تومب رايدر|Tomb Raider', 'ديفل ماي كراي 5|DMC 5', 'بليغ تيل|A Plague Tale'
+      ]),
+      mkList('g11', 'أفضل ألعاب التصويب', 'Metacritic', 0, false, [
+        'هاف لايف 2|Half-Life 2', 'هالو 3|Halo 3', 'كاونتر سترايك 2|CS2|Counter-Strike', 'دوم إترنال|Doom Eternal', 'بايوشوك|BioShock',
+        'كول أوف ديوتي 4|COD 4|Modern Warfare', 'تيتان فال 2|Titanfall 2', 'فالورانت|Valorant', 'أبيكس ليجندز|Apex Legends', 'أوفرواتش|Overwatch'
+      ]),
+      mkList('g12', 'أفضل ألعاب RPG', 'IGN', 0, false, [
+        'ذا ويتشر 3|The Witcher 3', 'بالدورز غيت 3|Baldurs Gate 3', 'بيرسونا 5|Persona 5', 'فاينل فانتسي 7|Final Fantasy 7|FF7', 'ماس إفكت 2|Mass Effect 2',
+        'سكايرم|Skyrim', 'كرونو تريغر|Chrono Trigger', 'إلدن رينغ|Elden Ring', 'فول أوت نيو فيغاس|Fallout New Vegas', 'دراجون كويست 11|Dragon Quest 11'
+      ]),
+      mkList('g13', 'أفضل ألعاب السباقات', 'Metacritic', 0, false, [
+        'فورزا هورايزون 5|Forza Horizon 5', 'ماريو كارت 8|Mario Kart 8', 'غران توريزمو 7|Gran Turismo 7', 'نيد فور سبيد موست وانتد|Need for Speed Most Wanted', 'كراش تيم ريسينغ|CTR|Crash Team Racing',
+        'بيرن أوت بارادايس|Burnout Paradise', 'إف 1|F1', 'أسيتو كورسا|Assetto Corsa', 'ديرت رالي|Dirt Rally', 'ميدنايت كلوب|Midnight Club'
+      ]),
+      mkList('g14', 'أفضل ألعاب البلاتفورم', 'Metacritic', 0, false, [
+        'سوبر ماريو أوديسي|Super Mario Odyssey', 'سوبر ماريو غالاكسي|Super Mario Galaxy', 'سيلست|Celeste', 'كراش بانديكوت|Crash Bandicoot', 'أسترو بوت|Astro Bot',
+        'رايمان ليجندز|Rayman Legends', 'دونكي كونغ|Donkey Kong', 'سونيك مينيا|Sonic Mania', 'سبايرو|Spyro', 'راتشت آند كلانك|Ratchet and Clank'
+      ]),
+      mkList('g15', 'أفضل زعماء الألعاب', 'IGN', 0, false, [
+        'مالينيا|Malenia', 'إيشين|Isshin', 'سيفيروث|Sephiroth', 'أرتورياس|Artorias', 'ليدي ماريا|Lady Maria',
+        'فيرجل|Vergil', 'باوزر|Bowser', 'نيميسيس|Nemesis', 'غلادوس|GLaDOS', 'جانوندورف|Ganondorf'
+      ]),
+      mkList('g16', 'أفضل ألعاب بلايستيشن', 'Metacritic', 0, false, [
+        'ذا لاست أوف أس|The Last of Us', 'غاد أوف وور|God of War', 'بلودبورن|Bloodborne', 'أنشارتد 4|Uncharted 4', 'غوست أوف تسوشيما|Ghost of Tsushima',
+        'سبايدرمان|Spider-Man', 'شادو أوف ذا كولوسس|Shadow of the Colossus', 'أسترو بوت|Astro Bot', 'هورايزون|Horizon', 'ريتيرنال|Returnal'
+      ]),
+      mkList('g17', 'أفضل ألعاب إكس بوكس', 'Metacritic', 0, false, [
+        'هالو 3|Halo 3', 'فورزا هورايزون 5|Forza Horizon 5', 'غيرز أوف وور 2|Gears of War 2', 'هالو ريتش|Halo Reach', 'أوري|Ori',
+        'هاي فاي راش|Hi-Fi Rush', 'سي أوف ثيفز|Sea of Thieves', 'فيبل 2|Fable 2', 'هالو كومبات إيفولفد|Halo CE', 'فلايت سيموليتر|Flight Simulator'
+      ]),
+      mkList('g18', 'أفضل ألعاب نينتندو', 'Metacritic', 0, false, [
+        'زيلدا نفس البرية|Breath of the Wild', 'زيلدا أوكارينا أوف تايم|Ocarina of Time', 'سوبر ماريو أوديسي|Super Mario Odyssey', 'سوبر ماريو غالاكسي|Super Mario Galaxy', 'سوبر سماش بروس ألتيميت|Super Smash Bros Ultimate',
+        'ماريو كارت 8|Mario Kart 8', 'ميترويد برايم|Metroid Prime', 'أنيمال كروسينغ|Animal Crossing', 'زيلدا دموع المملكة|Tears of the Kingdom', 'بوكيمون هارت غولد|Pokemon HeartGold'
+      ]),
+      mkList('g19', 'أفضل ألعاب Co-op', 'IGN', 0, false, [
+        'إت تيكس تو|It Takes Two', 'بورتال 2|Portal 2', 'أو واي أوت|A Way Out', 'ليفت 4 ديد 2|Left 4 Dead 2', 'أوفر كوكد 2|Overcooked 2',
+        'هيل دايفرز 2|Helldivers 2', 'ديب روك غالاكتيك|Deep Rock Galactic', 'بالدورز غيت 3|Baldurs Gate 3', 'مونستر هنتر وورلد|Monster Hunter World', 'بورديرلاندز 2|Borderlands 2'
+      ]),
+      mkList('g20', 'أفضل ألعاب البقاء', 'IGN', 0, false, [
+        'ماينكرافت|Minecraft', 'سبنوتيكا|Subnautica', 'راست|Rust', 'ذا فورست|The Forest', 'أرك|ARK',
+        'تيراريا|Terraria', 'دونت ستارف|Dont Starve', 'فالهايم|Valheim', 'ذا لونغ دارك|The Long Dark', 'غرين هيل|Green Hell'
+      ]),
+      mkList('g21', 'أفضل ألعاب القتال', 'IGN', 0, false, [
+        'ستريت فايتر 6|Street Fighter 6', 'تيكن 8|Tekken 8', 'سوبر سماش بروس|Super Smash Bros', 'مورتال كومبات 11|Mortal Kombat 11', 'دراغون بول فايترز|Dragon Ball FighterZ',
+        'غيلتي غير سترايف|Guilty Gear Strive', 'تيكن 3|Tekken 3', 'ستريت فايتر 2|Street Fighter 2', 'سول كاليبور|Soulcalibur', 'إن جاستس 2|Injustice 2'
+      ]),
+      mkList('g22', 'أفضل ألعاب التخفي', 'IGN', 0, false, [
+        'ميتال غير سوليد 3|Metal Gear Solid 3', 'هيتمان 3|Hitman 3', 'سبلينتر سيل|Splinter Cell', 'ديس أونرد|Dishonored', 'ثيف|Thief',
+        'أساسنز كريد 2|Assassins Creed 2', 'ميتال غير سوليد 5|MGSV', 'أركام أسايلم|Arkham Asylum', 'بليغ تيل|A Plague Tale', 'مارك أوف ذا نينجا|Mark of the Ninja'
+      ]),
+      mkList('g23', 'أفضل ألعاب الاستراتيجية', 'Metacritic', 0, false, [
+        'ستار كرافت 2|StarCraft 2', 'سيفيلايزيشن 6|Civilization 6', 'إيج أوف إمبايرز 2|Age of Empires 2', 'إكس كوم 2|XCOM 2', 'توتال وور|Total War',
+        'ريد أليرت 2|Red Alert 2', 'ووركرافت 3|Warcraft 3', 'كروسيدر كينغز 3|Crusader Kings 3', 'فاير إمبلم|Fire Emblem', 'إنتو ذا بريتش|Into the Breach'
+      ]),
+      mkList('g24', 'أفضل ألعاب الخيال العلمي', 'IGN', 0, false, [
+        'ماس إفكت 2|Mass Effect 2', 'هاف لايف 2|Half-Life 2', 'ديد سبيس|Dead Space', 'سايبربانك 2077|Cyberpunk 2077', 'هالو 3|Halo 3',
+        'بورتال 2|Portal 2', 'نيير أوتوماتا|Nier Automata', 'ديترويت|Detroit Become Human', 'نو مانز سكاي|No Mans Sky', 'ستار وورز جيدي|Star Wars Jedi'
+      ]),
+      mkList('g25', 'أفضل ألعاب الأبطال الخارقين', 'IGN', 0, false, [
+        'باتمان أركام سيتي|Batman Arkham City', 'سبايدرمان|Marvels Spider-Man', 'باتمان أركام نايت|Arkham Knight', 'سبايدرمان 2|Spider-Man 2', 'إنفاموس 2|Infamous 2',
+        'حراس المجرة|Guardians of the Galaxy', 'إن جاستس 2|Injustice 2', 'سبايدرمان مايلز موراليس|Miles Morales', 'ميدنايت صنز|Midnight Suns', 'ليغو مارفل|Lego Marvel'
+      ]),
+      mkList('g26', 'أفضل ألعاب الألغاز', 'Metacritic', 0, false, [
+        'بورتال 2|Portal 2', 'تيتريس|Tetris', 'ذا ويتنس|The Witness', 'إنسايد|Inside', 'ليمبو|Limbo',
+        'أوتر وايلدز|Outer Wilds', 'تالوس برينسيبل|Talos Principle', 'بابا إز يو|Baba Is You', 'بريد|Braid', 'مونيومنت فالي|Monument Valley'
+      ]),
+      mkList('g27', 'أفضل ألعاب كرة القدم', 'IGN', 0, false, [
+        'فيفا 14|FIFA 14', 'بيس 6|PES 6', 'فيفا 17|FIFA 17', 'إي إيه إف سي 25|EA FC 25', 'فوتبول مانجر|Football Manager',
+        'روكيت ليغ|Rocket League', 'فيفا ستريت|FIFA Street', 'بيس 2013|PES 2013', 'فيفا 23|FIFA 23', 'إي فوتبول|eFootball'
+      ]),
+      mkList('g28', 'أفضل ألعاب الجوال', 'Metacritic', 0, false, [
+        'ببجي موبايل|PUBG Mobile', 'كول أوف ديوتي موبايل|COD Mobile', 'غينشن إمباكت|Genshin Impact', 'كلاش أوف كلانس|Clash of Clans', 'كلاش رويال|Clash Royale',
+        'براول ستارز|Brawl Stars', 'ماينكرافت|Minecraft', 'سب واي سيرفرز|Subway Surfers', 'أمونغ أس|Among Us', 'مونيومنت فالي|Monument Valley'
+      ]),
+      mkList('g29', 'أفضل قصص في الألعاب', 'IGN', 0, false, [
+        'ذا لاست أوف أس|The Last of Us', 'ريد ديد ردمبشن 2|RDR2', 'غاد أوف وور|God of War', 'ذا ويتشر 3|The Witcher 3', 'ديترويت|Detroit Become Human',
+        'أنشارتد 4|Uncharted 4', 'بليغ تيل|A Plague Tale', 'لايف إز سترينج|Life is Strange', 'ديسكو إليزيوم|Disco Elysium', 'فاير ووتش|Firewatch'
+      ]),
+      mkList('g30', 'أفضل ألعاب 2020-2025', 'The Game Awards', 0, false, [
+        'إلدن رينغ|Elden Ring', 'بالدورز غيت 3|Baldurs Gate 3', 'زيلدا دموع المملكة|Tears of the Kingdom', 'غاد أوف وور راغناروك|God of War Ragnarok', 'أسترو بوت|Astro Bot',
+        'ذا لاست أوف أس 2|The Last of Us Part 2', 'إت تيكس تو|It Takes Two', 'ألان ويك 2|Alan Wake 2', 'هاديس|Hades', 'بلاك ميث ووكونغ|Black Myth Wukong'
+      ]),
+      mkList('g31', 'أفضل ألعاب الساندبوكس', 'IGN', 0, false, [
+        'ماينكرافت|Minecraft', 'قراند 5|GTA 5', 'تيراريا|Terraria', 'غاريز مود|Garrys Mod', 'روبلوكس|Roblox',
+        'سيتيز سكايلاينز|Cities Skylines', 'ذا سيمز 4|The Sims 4', 'كيربال سبيس بروجرام|Kerbal Space Program', 'فاكتوريو|Factorio', 'تيرداون|Teardown'
+      ]),
+      mkList('g32', 'أفضل شخصيات شريرة في الألعاب', 'IGN', 0, false, [
+        'سيفيروث|Sephiroth', 'غلادوس|GLaDOS', 'فاس مونتينيغرو|Vaas', 'هانسم جاك|Handsome Jack', 'ألبرت ويسكر|Albert Wesker',
+        'باوزر|Bowser', 'الجوكر|Joker', 'جانوندورف|Ganondorf', 'مايكا بيل|Micah Bell', 'داتش|Dutch'
+      ]),
+      mkList('g33', 'أفضل ألعاب الريميك', 'Metacritic', 0, false, [
+        'ريزدنت إيفل 4 ريميك|Resident Evil 4 Remake', 'ريزدنت إيفل 2 ريميك|Resident Evil 2 Remake', 'فاينل فانتسي 7 ريميك|FF7 Remake', 'سايلنت هيل 2 ريميك|Silent Hill 2 Remake', 'ديمونز سولز ريميك|Demons Souls Remake',
+        'ديد سبيس ريميك|Dead Space Remake', 'شادو أوف ذا كولوسس ريميك|Shadow of the Colossus', 'مافيا ريميك|Mafia Definitive Edition', 'كراش ثلاثية|Crash N Sane Trilogy', 'بيرسونا 3 ريلود|Persona 3 Reload'
+      ]),
+      mkList('g34', 'أفضل ألعاب الروغلايك', 'Metacritic', 0, false, [
+        'هاديس|Hades', 'ديد سيلز|Dead Cells', 'سلاي ذا سباير|Slay the Spire', 'ذا بايندينغ أوف آيزاك|Binding of Isaac', 'ريسك أوف رين 2|Risk of Rain 2',
+        'بولاترو|Balatro', 'ريتيرنال|Returnal', 'إنتر ذا غانجون|Enter the Gungeon', 'فامباير سرفايفرز|Vampire Survivors', 'داركست دانجون|Darkest Dungeon'
+      ]),
+      mkList('g35', 'أفضل ألعاب المغامرات القصيرة', 'IGN', 0, false, [
+        'جورني|Journey', 'إنسايد|Inside', 'فاير ووتش|Firewatch', 'ستراي|Stray', 'إيديث فينش|What Remains of Edith Finch',
+        'بورتال|Portal', 'أ شورت هايك|A Short Hike', 'ليمبو|Limbo', 'غريس|Gris', 'ليتل نايتميرز|Little Nightmares'
+      ]),
+      mkList('g36', 'أفضل ثنائيات في الألعاب', 'IGN', 0, false, [
+        'جويل وإلي|Joel and Ellie', 'كريتوس وأتريوس|Kratos and Atreus', 'ماريو ولويجي|Mario and Luigi', 'ليون وآشلي|Leon and Ashley', 'ماستر شيف وكورتانا|Master Chief and Cortana',
+        'راتشت وكلانك|Ratchet and Clank', 'كودي وماي|Cody and May', 'ناثان وسالي|Nathan and Sully', 'سونيك وتيلز|Sonic and Tails', 'كابتن برايس وسوب|Price and Soap'
+      ]),
+      mkList('g37', 'أفضل ألعاب القراصنة والعصور الوسطى', 'IGN', 0, false, [
+        'أساسنز كريد بلاك فلاغ|Black Flag', 'سي أوف ثيفز|Sea of Thieves', 'ذا ويتشر 3|The Witcher 3', 'كينغدوم كام|Kingdom Come Deliverance', 'ماونت آند بليد|Mount and Blade',
+        'تشيافالري 2|Chivalry 2', 'موردهاو|Mordhau', 'سكايرم|Skyrim', 'فور أونور|For Honor', 'بليغ تيل|A Plague Tale'
+      ]),
+      mkList('g38', 'أفضل ألعاب الزومبي 🧟', 'IGN', 0, false, [
+        'ذا لاست أوف أس|The Last of Us', 'ريزدنت إيفل 2|Resident Evil 2', 'داينغ لايت|Dying Light', 'ليفت 4 ديد 2|Left 4 Dead 2', 'ديز غون|Days Gone',
+        'بروجكت زومبويد|Project Zomboid', 'ديد آيلاند 2|Dead Island 2', 'كود زومبي|COD Zombies', 'ديد رايزينغ|Dead Rising', 'ذا ووكينغ ديد|The Walking Dead'
+      ]),
+      mkList('g39', 'أفضل الألعاب المجانية Free-to-Play', 'Steam', 0, false, [
+        'فورتنايت|Fortnite', 'كاونتر سترايك 2|CS2', 'فالورانت|Valorant', 'ليج أوف ليجندز|League of Legends', 'أبيكس ليجندز|Apex Legends',
+        'غينشن إمباكت|Genshin Impact', 'روكيت ليغ|Rocket League', 'وارزون|Warzone', 'دوتا 2|Dota 2', 'مارفل رايفلز|Marvel Rivals'
+      ]),
+      mkList('g40', 'أفضل سلاسل ألعاب تاريخية', 'IGN', 0, false, [
+        'زيلدا|The Legend of Zelda', 'ماريو|Super Mario', 'قراند|GTA', 'ريزدنت إيفل|Resident Evil', 'غاد أوف وور|God of War',
+        'فاينل فانتسي|Final Fantasy', 'ميتال غير|Metal Gear', 'بوكيمون|Pokemon', 'دارك سولز|Dark Souls', 'أنشارتد|Uncharted'
+      ]),
+      mkList('g41', 'أفضل ألعاب الكمبيوتر على ستيم', 'Steam', 0, false, [
+        'بورتال 2|Portal 2', 'تيراريا|Terraria', 'ستاردو فالي|Stardew Valley', 'هاديس|Hades', 'ذا ويتشر 3|The Witcher 3',
+        'بالدورز غيت 3|Baldurs Gate 3', 'هولو نايت|Hollow Knight', 'ليفت 4 ديد 2|Left 4 Dead 2', 'هاف لايف 2|Half-Life 2', 'إلدن رينغ|Elden Ring'
+      ]),
+      mkList('g42', 'أفضل ألعاب الباتل رويال', 'IGN', 0, false, [
+        'فورتنايت|Fortnite', 'أبيكس ليجندز|Apex Legends', 'ببجي|PUBG', 'كول أوف ديوتي وارزون|Warzone', 'فول غايز|Fall Guys',
+        'ناراكا بليد بوينت|Naraka Bladepoint', 'تيتريس 99|Tetris 99', 'سوبر أنيمال رويال|Super Animal Royale', 'سبيل بريك|Spellbreak', 'إتش 1 زد 1|H1Z1'
+      ]),
+      mkList('g43', 'أفضل ألعاب الميترويدفينيا', 'Metacritic', 0, false, [
+        'هولو نايت|Hollow Knight', 'سوبر ميترويد|Super Metroid', 'كاسلفينيا سيمفوني|Castlevania Symphony of the Night', 'أوري وإرادة الخصلات|Ori and the Will of the Wisps', 'ميترويد دريد|Metroid Dread',
+        'برينس أوف بيرشيا التاج المفقود|Prince of Persia The Lost Crown', 'بلاسفيموس|Blasphemous', 'بلاد ستيند|Bloodstained', 'غواكاميلي|Guacamelee', 'أكسيوم فيرج|Axiom Verge'
+      ]),
+      mkList('g44', 'أفضل ألعاب المحاكاة', 'Steam', 0, false, [
+        'ستاردو فالي|Stardew Valley', 'أنيمال كروسينغ|Animal Crossing', 'ذا سيمز 4|The Sims 4', 'فلايت سيموليتر|Microsoft Flight Simulator', 'يورو تراك سيموليتر 2|Euro Truck Simulator 2',
+        'سيتيز سكايلاينز|Cities Skylines', 'بلانيت زو|Planet Zoo', 'باور ووش سيموليتر|PowerWash Simulator', 'هاوس فليبر|House Flipper', 'فارمنغ سيموليتر|Farming Simulator'
+      ]),
+      mkList('g45', 'أفضل ألعاب القتالات السيوفية', 'IGN', 0, false, [
+        'سيكيرو|Sekiro', 'غوست أوف تسوشيما|Ghost of Tsushima', 'ديفل ماي كراي 5|Devil May Cry 5', 'ميتال غير رايزنغ|Metal Gear Rising', 'فور أونور|For Honor',
+        'نيوه 2|Nioh 2', 'ستار وورز جيدي سرفايفر|Jedi Survivor', 'شيفالري 2|Chivalry 2', 'موردهاو|Mordhau', 'بلاك ميث ووكونغ|Black Myth Wukong'
+      ]),
+      mkList('g46', 'أفضل ألعاب البطاقات والورق', 'Metacritic', 0, false, [
+        'بولاترو|Balatro', 'سلاي ذا سباير|Slay the Spire', 'هيرثستون|Hearthstone', 'إنسكريبشن|Inscryption', 'يوغي ماستر دويل|Yu-Gi-Oh Master Duel',
+        'مارفل سناب|Marvel Snap', 'غوينت|Gwent', 'ماجيك أرينا|MTG Arena', 'مونستر ترين|Monster Train', 'ليجندز أوف رونتيرا|Legends of Runeterra'
+      ]),
+      mkList('g47', 'أفضل ألعاب الخيال المظلم', 'IGN', 0, false, [
+        'بلودبورن|Bloodborne', 'إلدن رينغ|Elden Ring', 'دارك سولز 3|Dark Souls 3', 'ذا ويتشر 3|The Witcher 3', 'ديابلو 2|Diablo 2',
+        'لايز أوف بي|Lies of P', 'بلاسفيموس|Blasphemous', 'داركست دانجون|Darkest Dungeon', 'كاسلفينيا|Castlevania', 'ديمونز سولز|Demons Souls'
+      ]),
+      mkList('g48', 'أفضل ألعاب الفضاء', 'IGN', 0, false, [
+        'ماس إفكت 2|Mass Effect 2', 'أوتر وايلدز|Outer Wilds', 'ديد سبيس|Dead Space', 'نو مانز سكاي|No Mans Sky', 'ستار سيتيزن|Star Citizen',
+        'إيليت دينجرس|Elite Dangerous', 'ستيلاريس|Stellaris', 'إيف أونلاين|EVE Online', 'إف تي إل|FTL', 'ستارفيلد|Starfield'
+      ]),
+      mkList('g49', 'أفضل ألعاب الرياضات الإلكترونية Esports', 'IGN', 0, false, [
+        'ليج أوف ليجندز|League of Legends', 'كاونتر سترايك 2|CS2', 'دوتا 2|Dota 2', 'فالورانت|Valorant', 'روكيت ليغ|Rocket League',
+        'فورتنايت|Fortnite', 'أوفرواتش 2|Overwatch 2', 'رينبو سيكس سيج|Rainbow Six Siege', 'ستريت فايتر 6|Street Fighter 6', 'تيكن 8|Tekken 8'
+      ]),
+      mkList('g50', 'أفضل ألعاب الساموراي والنينجا', 'IGN', 0, false, [
+        'سيكيرو|Sekiro', 'غوست أوف تسوشيما|Ghost of Tsushima', 'نيوه 2|Nioh 2', 'نينجا غايدن|Ninja Gaiden', 'تينشو|Tenchu',
+        'أونيموشا|Onimusha', 'رايز أوف ذا رونين|Rise of the Ronin', 'مارك أوف ذا نينجا|Mark of the Ninja', 'تريك تو يومي|Trek to Yomi', 'لايك أ دراغون إيشين|Like a Dragon Ishin'
+      ]),
+      mkList('g51', 'أفضل ألعاب الكلاسيكيات القديمة', 'Metacritic', 0, false, [
+        'سوبر ماريو بروس|Super Mario Bros', 'باك مان|Pac-Man', 'تيتريس|Tetris', 'دوم 1993|Doom', 'سونيك القنفذ|Sonic the Hedgehog',
+        'ستريت فايتر 2|Street Fighter 2', 'زيلدا أوكارينا أوف تايم|Ocarina of Time', 'كرونو تريغر|Chrono Trigger', 'فاينل فانتسي 7|Final Fantasy 7', 'ميتال غير سوليد|Metal Gear Solid'
+      ]),
+      mkList('g52', 'أفضل ألعاب الصيد والاستكشاف', 'Steam', 0, false, [
+        'مونستر هنتر وورلد|Monster Hunter World', 'دريدج|Dredge', 'ديف ذا دايفر|Dave the Diver', 'سبنوتيكا|Subnautica', 'ذا هنتر|theHunter',
+        'ريد ديد ردمبشن 2|RDR2', 'زيلدا نفس البرية|Breath of the Wild', 'ستاردو فالي|Stardew Valley', 'سي أوف ثيفز|Sea of Thieves', 'أبزو|ABZU'
+      ]),
+      mkList('g53', 'أفضل ألعاب التسلل والسرقة', 'IGN', 0, false, [
+        'باي داي 2|Payday 2', 'قراند 5|GTA 5', 'هيتمان 3|Hitman 3', 'تيرداون|Teardown', 'سلاي كوبر|Sly Cooper',
+        'ثيف|Thief', 'سبلينتر سيل|Splinter Cell', 'ميتال غير سوليد 5|MGSV', 'ديس أونرد|Dishonored', 'بيرسونا 5|Persona 5'
+      ]),
+      mkList('g54', 'أفضل ألعاب العالم العربي شهرة', 'IGN', 0, false, [
+        'فيفا|FIFA|EA FC', 'ببجي|PUBG', 'فورتنايت|Fortnite', 'قراند 5|GTA 5', 'كول أوف ديوتي|Call of Duty',
+        'ماينكرافت|Minecraft', 'روبلوكس|Roblox', 'ريد ديد ردمبشن 2|RDR2', 'كراش|Crash Bandicoot', 'غاد أوف وور|God of War'
+      ]),
+      mkList('g55', 'أفضل ألعاب الأنمي المقتبسة', 'IGN', 0, false, [
+        'دراغون بول فايترز|Dragon Ball FighterZ', 'ناروتو ستورم 4|Naruto Storm 4', 'دراغون بول سباركينغ زيرو|Sparking Zero', 'ون بيس أوديسي|One Piece Odyssey', 'دراغون بول كاكاروت|DBZ Kakarot',
+        'هجوم العمالقة 2|Attack on Titan 2', 'قاتل الشياطين|Demon Slayer Hinokami', 'ماي هيرو ونز جاستس|My Hero Ones Justice', 'يوغي ماستر دويل|Yu-Gi-Oh Master Duel', 'كابتن تسوباسا|Captain Tsubasa'
+      ]),
+      mkList('g56', 'أفضل ألعاب الرعب التعاوني', 'IGN', 0, false, [
+        'فيزموفوبيا|Phasmophobia', 'ليثال كومباني|Lethal Company', 'ديد باي ديلايت|Dead by Daylight', 'ليفت 4 ديد 2|Left 4 Dead 2', 'ذا فورست|The Forest',
+        'باك 4 بلود|Back 4 Blood', 'كونتنت وارنينغ|Content Warning', 'بروجكت زومبويد|Project Zomboid', 'ديفاور|Devour', 'باك رومز|Escape the Backrooms'
+      ]),
+      mkList('g57', 'أفضل ألعاب الواقع الافتراضي VR', 'Metacritic', 0, false, [
+        'هاف لايف أليكس|Half-Life Alyx', 'بيت سيبر|Beat Saber', 'سوبر هوت VR|Superhot VR', 'ريزدنت إيفل 4 VR|Resident Evil 4 VR', 'أسترو بوت ريسكيو ميشن|Astro Bot Rescue Mission',
+        'بون ووركس|Boneworks', 'ذا ووكينغ ديد ساينتس|Walking Dead Saints and Sinners', 'بافلوف VR|Pavlov VR', 'غران توريزمو 7 VR|GT7 VR', 'موس|Moss'
+      ]),
+      mkList('g58', 'أفضل ألعاب البناء والتخطيط', 'Steam', 0, false, [
+        'ماينكرافت|Minecraft', 'فاكتوريو|Factorio', 'ساتيسفاكتوري|Satisfactory', 'سيتيز سكايلاينز|Cities Skylines', 'ريم وورلد|RimWorld',
+        'فروست بانك|Frostpunk', 'تيراريا|Terraria', 'أنو 1800|Anno 1800', 'بلانيت كوستر|Planet Coaster', 'فالهايم|Valheim'
+      ]),
+      mkList('g59', 'أفضل ألعاب الموسيقى والإيقاع', 'Metacritic', 0, false, [
+        'غيتار هيرو 3|Guitar Hero 3', 'بيت سيبر|Beat Saber', 'أوسو|osu', 'هاي فاي راش|Hi-Fi Rush', 'روك باند|Rock Band',
+        'جاست دانس|Just Dance', 'رايذم هيفن|Rhythm Heaven', 'كربت أوف ذا نيكرودانسر|Crypt of the NecroDancer', 'تايكو نو تاتسوجين|Taiko no Tatsujin', 'ميتال هيلسينغر|Metal Hellsinger'
+      ]),
+      mkList('g60', 'أفضل ألعاب البوكس والرياضات القتالية', 'IGN', 0, false, [
+        'فايت نايت تشامبيون|Fight Night Champion', 'يو إف سي 4|UFC 4', 'دبليو دبليو إي 2K24|WWE 2K24', 'أنديسبيوتد|Undisputed', 'بانش أوت|Punch-Out',
+        'يو إف سي 5|UFC 5', 'دبليو دبليو إي سماكداون|SmackDown Here Comes the Pain', 'كرييد رايز تو غلوري|Creed', 'ديف جام|Def Jam Fight for NY', 'فاير برو ريسلينغ|Fire Pro Wrestling'
+      ]),
+      mkList('g61', 'أفضل ألعاب كرة السلة والرياضات الأخرى', 'IGN', 0, false, [
+        'إن بي إيه 2K16|NBA 2K16', 'إن بي إيه 2K24|NBA 2K24', 'توني هوك برو سكيتر|Tony Hawk Pro Skater', 'مادن|Madden NFL', 'وي سبورتس|Wii Sports',
+        'توب سبين|TopSpin', 'إم إل بي ذا شو|MLB The Show', 'روكيت ليغ|Rocket League', 'إن إتش إل|NHL', 'ريدرز ريبابليك|Riders Republic'
+      ]),
+      mkList('g62', 'أفضل ألعاب الجريمة والمافيا', 'IGN', 0, false, [
+        'قراند 5|GTA 5', 'ريد ديد ردمبشن 2|RDR2', 'مافيا 1|Mafia', 'مافيا 2|Mafia 2', 'سليبينغ دوغز|Sleeping Dogs',
+        'ياكوزا 0|Yakuza 0', 'إل إيه نوار|LA Noire', 'قراند سان أندرياس|GTA San Andreas', 'قراند 4|GTA 4', 'ماكس بين 3|Max Payne 3'
+      ]),
+      mkList('g63', 'أفضل ألعاب استوديو روكستار', 'Metacritic', 0, false, [
+        'ريد ديد ردمبشن 2|RDR2', 'قراند 5|GTA 5', 'قراند سان أندرياس|GTA San Andreas', 'قراند 4|GTA 4', 'ريد ديد ردمبشن 1|RDR1',
+        'قراند فايس سيتي|GTA Vice City', 'بولي|Bully', 'ماكس بين 3|Max Payne 3', 'إل إيه نوار|LA Noire', 'ميدنايت كلوب|Midnight Club'
+      ]),
+      mkList('g64', 'أفضل ألعاب استوديو نوتي دوغ', 'Metacritic', 0, false, [
+        'ذا لاست أوف أس 1|The Last of Us', 'أنشارتد 2|Uncharted 2', 'أنشارتد 4|Uncharted 4', 'ذا لاست أوف أس 2|The Last of Us Part 2', 'أنشارتد 3|Uncharted 3',
+        'كراش بانديكوت 3|Crash Bandicoot 3', 'كراش تيم ريسينغ|CTR', 'جاك آند داكستر|Jak and Daxter', 'أنشارتد لوست ليغاسي|Uncharted Lost Legacy', 'كراش بانديكوت 2|Crash Bandicoot 2'
+      ]),
+      mkList('g65', 'أفضل ألعاب استوديو فروم سوفتوير', 'Metacritic', 0, false, [
+        'إلدن رينغ|Elden Ring', 'بلودبورن|Bloodborne', 'سيكيرو|Sekiro', 'دارك سولز 1|Dark Souls', 'دارك سولز 3|Dark Souls 3',
+        'ديمونز سولز|Demons Souls', 'أرمورد كور 6|Armored Core 6', 'دارك سولز 2|Dark Souls 2', 'كينغز فيلد|Kings Field', 'شادو تاور|Shadow Tower'
+      ]),
+
+      // --- 20 SHOP-EXCLUSIVE GAMES LISTS (7-9 COINS) ---
+      mkList('gs11', 'أفضل ألعاب كول أوف ديوتي', 'IGN', 9, true, [
+        'مودرن وارفير 2|Modern Warfare 2|MW2', 'بلاك أوبس 2|Black Ops 2|BO2', 'كود 4|COD 4|Modern Warfare', 'بلاك أوبس 1|Black Ops 1|BO1', 'وورلد آت وور|World at War',
+        'مودرن وارفير 2019|MW 2019', 'بلاك أوبس 3|Black Ops 3|BO3', 'وارزون|Warzone', 'بلاك أوبس 6|Black Ops 6', 'مودرن وارفير 3|MW3'
+      ]),
+      mkList('gs12', 'أفضل ألعاب قراند GTA', 'Metacritic', 9, true, [
+        'قراند 5|GTA 5|GTA V', 'قراند سان أندرياس|GTA San Andreas', 'قراند 4|GTA 4|GTA IV', 'قراند فايس سيتي|GTA Vice City', 'قراند 3|GTA 3',
+        'قراند تشايناتاون|Chinatown Wars', 'قراند ليبرتي سيتي|Liberty City Stories', 'قراند فايس سيتي ستوريز|Vice City Stories', 'قراند 2|GTA 2', 'قراند 1|GTA 1'
+      ]),
+      mkList('gs13', 'أفضل ألعاب زيلدا', 'Metacritic', 9, true, [
+        'أوكارينا أوف تايم|Ocarina of Time', 'نفس البرية|Breath of the Wild', 'دموع المملكة|Tears of the Kingdom', 'أ لينك تو ذا باست|A Link to the Past', 'ماجورا ماسك|Majoras Mask',
+        'توايلايت برينسس|Twilight Princess', 'ويند ويكر|Wind Waker', 'لينكس أويكنينغ|Links Awakening', 'سكايوارد سورد|Skyward Sword', 'أ لينك بيتوين وورلدز|A Link Between Worlds'
+      ]),
+      mkList('gs14', 'أفضل ألعاب ماريو', 'Metacritic', 9, true, [
+        'سوبر ماريو أوديسي|Super Mario Odyssey', 'سوبر ماريو غالاكسي|Super Mario Galaxy', 'سوبر ماريو 64|Super Mario 64', 'سوبر ماريو وورلد|Super Mario World', 'سوبر ماريو بروس 3|Super Mario Bros 3',
+        'سوبر ماريو غالاكسي 2|Super Mario Galaxy 2', 'سوبر ماريو وندر|Super Mario Bros Wonder', 'ماريو كارت 8|Mario Kart 8', 'سوبر ماريو 3D وورلد|Super Mario 3D World', 'سوبر ماريو سنشاين|Super Mario Sunshine'
+      ]),
+      mkList('gs15', 'أفضل ألعاب ذا لاست أوف أس وشخصياتها', 'IGN', 9, true, [
+        'جويل|Joel', 'إلي|Ellie', 'تومي|Tommy', 'تيس|Tess', 'بيل|Bill',
+        'دينا|Dina', 'آبي|Abby', 'مارلين|Marlene', 'هنري|Henry', 'رايلي|Riley'
+      ]),
+      mkList('gs16', 'أفضل شخصيات مورتال كومبات', 'IGN', 8, true, [
+        'سكوربيون|Scorpion', 'سب زيرو|Sub-Zero', 'ليو كانغ|Liu Kang', 'رايدن|Raiden', 'جوني كيج|Johnny Cage',
+        'شاو كان|Shao Kahn', 'شانغ تسونغ|Shang Tsung', 'كونغ لاو|Kung Lao', 'نوب سايبوت|Noob Saibot', 'إيرماك|Ermac'
+      ]),
+      mkList('gs17', 'أفضل شخصيات ستريت فايتر', 'IGN', 8, true, [
+        'ريو|Ryu', 'كين|Ken', 'أكوما|Akuma', 'غايل|Guile', 'إم بايسون|M Bison',
+        'زانغيف|Zangief', 'ساغات|Sagat', 'بلانكا|Blanka', 'دالسيم|Dhalsim', 'لوك|Luke'
+      ]),
+      mkList('gs18', 'أفضل شخصيات تيكن', 'IGN', 8, true, [
+        'كازويا|Kazuya', 'جين كازاما|Jin Kazama', 'هيهاتشي|Heihachi', 'كينغ|King', 'بول فينيكس|Paul Phoenix',
+        'يوشيميتسو|Yoshimitsu', 'هورانغ|Hwoarang', 'براين فيوري|Bryan Fury', 'مارشال لو|Marshall Law', 'ستيف فوكس|Steve Fox'
+      ]),
+      mkList('gs19', 'أفضل شخصيات ديفل ماي كراي', 'IGN', 9, true, [
+        'دانتي|Dante', 'فيرجل|Vergil', 'نيرو|Nero', 'في|V', 'سباردا|Sparda',
+        'موندوس|Mundus', 'أركام|Arkham', 'موريسون|Morrison', 'غريفون|Griffon', 'أوريون|Urizen'
+      ]),
+      mkList('gs20', 'أفضل ألعاب استوديو كابكوم', 'Metacritic', 9, true, [
+        'ريزدنت إيفل 4|Resident Evil 4', 'ريزدنت إيفل 2|Resident Evil 2', 'ستريت فايتر 6|Street Fighter 6', 'مونستر هنتر وورلد|Monster Hunter World', 'ديفل ماي كراي 5|Devil May Cry 5',
+        'ميغا مان 2|Mega Man 2', 'أوكامي|Okami', 'إيس أتورني|Ace Attorney', 'دراغونز دوغما 2|Dragons Dogma 2', 'ديد رايزينغ|Dead Rising'
+      ])
+    ];
+
+    const ANIME_LISTS = [
+      // --- 65 FREE ANIME LISTS ---
+      mkList('a6', 'ترتيب شخصيات القناص Hunter x Hunter', 'AniList', 0, false, [
+        'كيلوا|Killua', 'هيسوكا|Hisoka', 'كورابيكا|Kurapika', 'غون|Gon', 'ميرويم|Meruem',
+        'كرولو|Chrollo', 'نيتيرو|Netero', 'جينغ|Ging', 'ليوريو|Leorio', 'إيلومي|Illumi'
+      ]),
+      mkList('a7', 'أفضل أنميات الشونين', 'MyAnimeList', 0, false, [
+        'ون بيس|One Piece', 'القناص|Hunter x Hunter', 'ناروتو|Naruto', 'دراغون بول|Dragon Ball', 'هجوم العمالقة|Attack on Titan',
+        'فول ميتال ألكميست|FMAB', 'بليتش|Bleach', 'جوجوتسو كايسن|Jujutsu Kaisen', 'ديمون سلاير|Demon Slayer', 'هايكيو|Haikyuu'
+      ]),
+      mkList('a8', 'أفضل أنميات السينين', 'MyAnimeList', 0, false, [
+        'مونستر|Monster', 'فينلاند ساغا|Vinland Saga', 'بيرسيرك|Berserk', 'كينغدوم|Kingdom', 'كاغويا ساما|Kaguya-sama',
+        'ون بانش مان|One Punch Man', 'موشيشي|Mushishi', 'مارش كومز إن لايك أ ليون|3-gatsu no Lion', 'بونغو ستراي دوغز|Bungo Stray Dogs', 'بلوتو|Pluto'
+      ]),
+      mkList('a9', 'أفضل أنميات الرياضة', 'AniList', 0, false, [
+        'هايكيو|Haikyuu', 'هاجيمي نو إيبو|Hajime no Ippo', 'سلام دانك|Slam Dunk', 'بلو لوك|Blue Lock', 'كوروكو نو باسكت|Kuroko no Basket',
+        'كابتن ماجد|Captain Tsubasa', 'آشيتا نو جو|Ashita no Joe', 'إينازوما إليفن|Inazuma Eleven', 'أو أشي|Ao Ashi', 'يوري أون آيس|Yuri on Ice'
+      ]),
+      mkList('a10', 'أفضل أنميات الغموض والتحقيق', 'MyAnimeList', 0, false, [
+        'مذكرة الموت|Death Note', 'مونستر|Monster', 'المحقق كونان|Detective Conan', 'إيراسد|Erased', 'أود تاكسي|Odd Taxi',
+        'هيوكا|Hyouka', 'شتاينز غيت|Steins Gate', 'ذا بروميسد نيفرلاند|The Promised Neverland', 'أنيذر|Another', 'بلوتو|Pluto'
+      ]),
+      mkList('a11', 'أفضل أفلام الأنمي', 'IMDb', 0, false, [
+        'المخطوفة|Spirited Away', 'يور نيم|Your Name', 'قبر اليراعات|Grave of the Fireflies', 'أميرة مونوونوكي|Princess Mononoke', 'القلعة المتحركة|Howls Moving Castle',
+        'صوت صامت|A Silent Voice', 'أكيرا|Akira', 'أريد أن آكل بنكرياسك|I Want to Eat Your Pancreas', 'سوزومي|Suzume', 'بيرفكت بلو|Perfect Blue'
+      ]),
+      mkList('a12', 'أفضل أشرار الأنمي', 'IGN', 0, false, [
+        'يوهان ليبرت|Johan Liebert', 'آيزن|Aizen', 'ميرويم|Meruem', 'مادارا|Madara', 'فريزا|Frieza',
+        'غريفيث|Griffith', 'دوفلامينغو|Doflamingo', 'سوكونا|Sukuna', 'أسكيلاد|Askeladd', 'هيسوكا|Hisoka'
+      ]),
+      mkList('a13', 'أفضل معلمين في الأنمي', 'AniList', 0, false, [
+        'كاكاشي|Kakashi', 'جيرايا|Jiraiya', 'غوجو|Gojo', 'أول مايت|All Might', 'كورو سينسي|Koro-sensei',
+        'رايلي|Rayleigh', 'أوراهارا|Urahara', 'روي موستانغ|Roy Mustang', 'ريغن|Reigen', 'ماستر روشي|Master Roshi'
+      ]),
+      mkList('a14', 'أفضل تحولات في الأنمي', 'IGN', 0, false, [
+        'سوبر سايان|Super Saiyan', 'الغريزة الفائقة|Ultra Instinct', 'جير 5|Gear 5', 'طور الباريون|Baryon Mode', 'غون البالغ|Adult Gon',
+        'فانال غيتسوغا|Final Getsuga', 'جير 2|Gear 2', 'سوبر سايان 2|Super Saiyan 2', 'فاسو لورد|Vasto Lorde', 'تيتان المؤسس|Founding Titan'
+      ]),
+      mkList('a15', 'أفضل قتالات الأنمي', 'IGN', 0, false, [
+        'ناروتو ضد ساسكي|Naruto vs Sasuke', 'غوكو ضد فريزا|Goku vs Frieza', 'ليفاي ضد العملاق القرد|Levi vs Beast Titan', 'نيتيرو ضد ميرويم|Netero vs Meruem', 'لوفي ضد كايدو|Luffy vs Kaido',
+        'روك لي ضد غارا|Rock Lee vs Gaara', 'تينغن ضد غيوتارو|Tengen vs Gyutaro', 'إيتشيغو ضد أولكيورا|Ichigo vs Ulquiorra', 'غوجو ضد توجي|Gojo vs Toji', 'سايتاما ضد بوروس|Saitama vs Boros'
+      ]),
+      mkList('a16', 'أفضل أنميات الخيال', 'AniList', 0, false, [
+        'فريرين|Frieren', 'فول ميتال ألكميست|FMAB', 'ميد إن أبيس|Made in Abyss', 'بيرسيرك|Berserk', 'ري زيرو|ReZero',
+        'موشوكو تينسي|Mushoku Tensei', 'فايت زيرو|Fate Zero', 'الخطايا السبع|Seven Deadly Sins', 'بلاك كلوفر|Black Clover', 'رانكينغ أوف كينغز|Ranking of Kings'
+      ]),
+      mkList('a17', 'أفضل أنميات الأكشن', 'AniList', 0, false, [
+        'هجوم العمالقة|Attack on Titan', 'جوجوتسو كايسن|Jujutsu Kaisen', 'قاتل الشياطين|Demon Slayer', 'ون بانش مان|One Punch Man', 'موب سايكو 100|Mob Psycho 100',
+        'فينلاند ساغا|Vinland Saga', 'سايبربانك إيدج رانرز|Cyberpunk Edgerunners', 'فايت ستي نايت|Fate', 'تشينسو مان|Chainsaw Man', 'ساموراي تشامبلو|Samurai Champloo'
+      ]),
+      mkList('a18', 'أفضل أنميات الكوميديا', 'MyAnimeList', 0, false, [
+        'غينتاما|Gintama', 'سايكي ك|Saiki K', 'غراند بلو|Grand Blue', 'ون بانش مان|One Punch Man', 'كونوسوبا|Konosuba',
+        'سباي x فاميلي|Spy x Family', 'نيتشيجو|Nichijou', 'موب سايكو 100|Mob Psycho 100', 'دانشي كوكوسي|Daily Lives of High School Boys', 'بوكشي ذا روك|Bocchi the Rock'
+      ]),
+      mkList('a19', 'أفضل أنميات الميكا', 'MyAnimeList', 0, false, [
+        'كود غياس|Code Geass', 'نيون جينيسيس إيفانجيليون|Evangelion', 'غورين لاغان|Gurren Lagann', '86|Eighty-Six', 'غاندام|Gundam',
+        'فول ميتال بانيك|Full Metal Panic', 'يوريكا سيفن|Eureka Seven', 'ماكروس|Macross', 'دارلينغ إن ذا فرانكس|Darling in the Franxx', 'ألدنواه زيرو|Aldnoah Zero'
+      ]),
+      mkList('a20', 'أفضل أنميات الإيسيكاي', 'MyAnimeList', 0, false, [
+        'ري زيرو|ReZero', 'موشوكو تينسي|Mushoku Tensei', 'كونوسوبا|Konosuba', 'سلايم|That Time I Got Reincarnated as a Slime', 'أوفرلورد|Overlord',
+        'نو غيم نو لايف|No Game No Life', 'سورد آرت أونلاين|SAO', 'ذا إيميننس إن شادو|Eminence in Shadow', 'شيلد هيرو|Shield Hero', 'لوغ هورايزون|Log Horizon'
+      ]),
+      mkList('a21', 'أفضل أنميات قصيرة', 'MyAnimeList', 0, false, [
+        'إيراسد|Erased', 'سايبربانك إيدج رانرز|Cyberpunk Edgerunners', 'ون بانش مان|One Punch Man', 'ديث باريد|Death Parade', 'أود تاكسي|Odd Taxi',
+        'ذا بروميسد نيفرلاند|The Promised Neverland', 'نو غيم نو لايف|No Game No Life', 'تشينسو مان|Chainsaw Man', 'مادوكا ماجيكا|Madoka Magica', 'بوكشي ذا روك|Bocchi the Rock'
+      ]),
+      mkList('a22', 'أفضل أنميات مدرسية', 'AniList', 0, false, [
+        'كلاس روم أوف ذا إيليت|Classroom of the Elite', 'هايكيو|Haikyuu', 'أساسينيشن كلاس روم|Assassination Classroom', 'سايكي ك|Saiki K', 'ماي هيرو أكاديميا|My Hero Academia',
+        'غريت تيتشر أونيزوكا|GTO', 'هيوكا|Hyouka', 'موب سايكو 100|Mob Psycho 100', 'كومي كانت كوميونيكيت|Komi Cant Communicate', 'هوريميا|Horimiya'
+      ]),
+      mkList('a23', 'أفضل أنميات تاريخية', 'MyAnimeList', 0, false, [
+        'فينلاند ساغا|Vinland Saga', 'كينغدوم|Kingdom', 'غولدن كاموي|Golden Kamuy', 'ساموراي تشامبلو|Samurai Champloo', 'روروني كينشين|Rurouni Kenshin',
+        'دورورو|Dororo', 'موشيشي|Mushishi', 'بلاك باتلر|Black Butler', 'باكانو|Baccano', 'ذا أبوثيكاري دايريز|Apothecary Diaries'
+      ]),
+      mkList('a24', 'أفضل شخصيات بليتش', 'AniList', 0, false, [
+        'إيتشيغو|Ichigo', 'آيزن|Aizen', 'أوراهارا|Urahara', 'كينباتشي|Kenpachi', 'بياكويا|Byakuya',
+        'توشيرو|Toshiro', 'أولكيورا|Ulquiorra', 'غريمجو|Grimmjow', 'ياماموتو|Yamamoto', 'شونسي|Shunsui'
+      ]),
+      mkList('a25', 'أفضل شخصيات ديث نوت', 'MyAnimeList', 0, false, [
+        'إل|L', 'لايت ياغامي|Light Yagami|لايت', 'ريوك|Ryuk', 'نير|Near', 'ميلو|Mello',
+        'ميكامي|Mikami', 'سويتشيرو|Soichiro', 'ماتسودا|Matsuda', 'واتاري|Watari', 'ريم|Rem'
+      ]),
+      mkList('a26', 'أفضل شخصيات جوجوتسو كايسن', 'MyAnimeList', 0, false, [
+        'غوجو|Gojo', 'سوكونا|Sukuna', 'يوجي|Yuji', 'توجي|Toji', 'ميغومي|Megumi',
+        'يوتا|Yuta', 'نانامي|Nanami', 'غيتو|Geto', 'تودو|Todo', 'ماحيتو|Mahito'
+      ]),
+      mkList('a27', 'أفضل شخصيات قاتل الشياطين', 'AniList', 0, false, [
+        'تانجيرو|Tanjiro', 'رينغوكو|Rengoku', 'غيو|Giyu', 'زينيتسو|Zenitsu', 'إينوسكي|Inosuke',
+        'تينغن|Tengen', 'أكازا|Akaza', 'موزان|Muzan', 'مويتشيرو|Muichiro', 'سانيمي|Sanemi'
+      ]),
+      mkList('a28', 'أفضل شخصيات ماي هيرو أكاديميا', 'MyAnimeList', 0, false, [
+        'ديكو|Deku|Midoriya', 'باكوغو|Bakugo', 'تودوروكي|Todoroki', 'أول مايت|All Might', 'أيزاوا|Aizawa',
+        'هوكس|Hawks', 'شيغاراكي|Shigaraki', 'دابي|Dabi', 'إنديفور|Endeavor', 'ميريو|Mirio'
+      ]),
+      mkList('a29', 'أفضل شخصيات فينلاند ساغا', 'AniList', 0, false, [
+        'ثورفين|Thorfinn', 'أسكيلاد|Askeladd', 'ثوركيل|Thorkell', 'كانوت|Canute', 'ثورز|Thors',
+        'إينار|Einar', 'ليف إريكسون|Leif', 'بيورن|Bjorn', 'سنيك|Snake', 'أولمار|Olmar'
+      ]),
+      mkList('a30', 'أفضل شخصيات فل ميتال ألكميست', 'MyAnimeList', 0, false, [
+        'إدوارد إلريك|Edward Elric', 'روي موستانغ|Roy Mustang', 'ألفونس إلريك|Alphonse', 'كينغ برادلي|King Bradley', 'غريد|Greed',
+        'سكار|Scar', 'أرمسترونغ|Armstrong', 'هوهينهايم|Hohenheim', 'لينغ ياو|Ling Yao', 'مايس هيوز|Maes Hughes'
+      ]),
+      mkList('a31', 'أفضل شخصيات بلو لوك', 'AniList', 0, false, [
+        'إيساغي|Isagi', 'رين|Rin', 'ناغي|Nagi', 'باتشيرا|Bachira', 'بارو|Barou',
+        'ساي|Sae', 'تشيغيري|Chigiri', 'شيدو|Shidou', 'كونيغامي|Kunigami', 'أيكو|Aiku'
+      ]),
+      mkList('a32', 'أفضل شخصيات بلاك كلوفر', 'AniList', 0, false, [
+        'أستا|Asta', 'يامي|Yami', 'يوني|Yuno', 'جوليوس|Julius', 'ميروليونا|Mereoleona',
+        'لاك|Luck', 'ليخت|Licht', 'ناخت|Nacht', 'زينون|Zenon', 'فويغوليون|Fuegoleon'
+      ]),
+      mkList('a33', 'أفضل أنميات الساموراي', 'MyAnimeList', 0, false, [
+        'غينتاما|Gintama', 'ساموراي تشامبلو|Samurai Champloo', 'روروني كينشين|Rurouni Kenshin', 'دورورو|Dororo', 'سورد أوف ذا سترينجر|Sword of the Stranger',
+        'أفرو ساموراي|Afro Samurai', 'دريفترز|Drifters', 'بليد أوف ذا إيمورتال|Blade of the Immortal', 'ساموراي 7|Samurai 7', 'هيلز بارادايس|Hells Paradise'
+      ]),
+      mkList('a34', 'أفضل أركات في تاريخ الأنمي', 'MyAnimeList', 0, false, [
+        'مارين فورد|Marineford', 'نمل الكيميرا|Chimera Ant', 'شيبويا|Shibuya Incident', 'غزو بين|Pain Assault', 'استعادة شيغانشينا|Return to Shiganshina',
+        'إينيس لوبي|Enies Lobby', 'حرب القمة|Fourth Great Ninja War', 'يوركنيو|Yorknew City', 'سول سوسايتي|Soul Society', 'وانو|Wano Country'
+      ]),
+      mkList('a35', 'أفضل قوى وقدرات في الأنمي', 'IGN', 0, false, [
+        'النين|Nen', 'الهاكي|Haki', 'فواكه الشيطان|Devil Fruits', 'الشاكرا|Chakra', 'الكي|Ki',
+        'الستاند|Stands', 'الطاقة الملعونة|Cursed Energy', 'الكيمياء|Alchemy', 'الزيمباكتو|Zanpakuto', 'الكويركس|Quirks'
+      ]),
+      mkList('a36', 'أفضل فرق ومنظمات في الأنمي', 'IGN', 0, false, [
+        'الأكاتسوكي|Akatsuki', 'عصابة العنكبوت|Phantom Troupe', 'فيلق الاستطلاع|Survey Corps', 'قراصنة قبعة القش|Straw Hat Pirates', 'الإسبادا|Espada',
+        'الثيران السوداء|Black Bulls', 'الهومونكولوس|Homunculi', 'غوتي 13|Gotei 13', 'الهاشيرا|Hashira', 'المنظمة السوداء|Black Organization'
+      ]),
+      mkList('a37', 'أفضل شخصيات طوكيو غول', 'AniList', 0, false, [
+        'كانيكي|Kaneki', 'جوزو|Juuzou', 'أريما|Arima', 'أمون|Amon', 'هيدي|Hide',
+        'تسكوياما|Tsukiyama', 'أياتو|Ayato', 'أوتا|Uta', 'يوشيمورا|Yoshimura', 'تاكيزاوا|Takizawa'
+      ]),
+      mkList('a38', 'أفضل شخصيات تشينسو مان', 'AniList', 0, false, [
+        'دينجي|Denji', 'أكي|Aki', 'كيشيبي|Kishibe', 'بوتشيتا|Pochita', 'بيم|Beam',
+        'يوشيدا|Yoshida', 'كاتانا مان|Katana Man', 'أنجل ديفل|Angel Devil', 'أراي|Arai', 'غالغالي|Galgali'
+      ]),
+      mkList('a39', 'أفضل شخصيات موب سايكو', 'MyAnimeList', 0, false, [
+        'موب|Mob|Shigeo', 'ريغن|Reigen', 'ديمبل|Dimple', 'ريتسو|Ritsu', 'تيروكي|Teruki',
+        'شو|Sho', 'سيريزاوا|Serizawa', 'موساشي|Musashi', 'توم|Tome', 'شيمزاكي|Shimazaki'
+      ]),
+      mkList('a40', 'أفضل شخصيات فايري تيل', 'AniList', 0, false, [
+        'ناتسو|Natsu', 'غراي|Gray', 'لاكسوس|Laxus', 'جيرارد|Jellal', 'زيريف|Zeref',
+        'غاجيل|Gajeel', 'هابي|Happy', 'ماكاروف|Makarov', 'غيلدارتس|Gildarts', 'أكنولوغيا|Acnologia'
+      ]),
+      mkList('a41', 'أفضل أنميات سبيستون الكلاسيكية', 'IGN', 0, false, [
+        'المحقق كونان|Detective Conan', 'دراغون بول|Dragon Ball', 'ون بيس|One Piece', 'القناص|Hunter x Hunter', 'ناروتو|Naruto',
+        'كابتن ماجد|Captain Tsubasa', 'سلام دانك|Slam Dunk', 'أبطال الديجيتال|Digimon', 'هزيم الرعد|Thunder Jet', 'داي الشجاع|Dragon Quest Dai'
+      ]),
+      mkList('a42', 'أفضل أنميات 2020-2025', 'MyAnimeList', 0, false, [
+        'فريرين|Frieren', 'جوجوتسو كايسن|Jujutsu Kaisen', 'سولو ليفلينغ|Solo Leveling', 'تشينسو مان|Chainsaw Man', 'سباي x فاميلي|Spy x Family',
+        'بلو لوك|Blue Lock', 'سايبربانك إيدج رانرز|Cyberpunk Edgerunners', 'أود تاكسي|Odd Taxi', 'أوشي نو كو|Oshi no Ko', 'دان دا دان|Dandadan'
+      ]),
+      mkList('a43', 'أفضل أنميات الخيال العلمي', 'MyAnimeList', 0, false, [
+        'شتاينز غيت|Steins Gate', 'كاوبوي بيبوب|Cowboy Bebop', 'سايكو باس|Psycho-Pass', 'دكتور ستون|Dr Stone', 'كود غياس|Code Geass',
+        'باراسايت|Parasyte', 'سايبربانك إيدج رانرز|Cyberpunk Edgerunners', 'غوست إن ذا شيل|Ghost in the Shell', 'بلوتو|Pluto', 'إيفانجيليون|Evangelion'
+      ]),
+      mkList('a44', 'أفضل أنميات الرعب والبقاء', 'MyAnimeList', 0, false, [
+        'أنيذر|Another', 'باراسايت|Parasyte', 'طوكيو غول|Tokyo Ghoul', 'هيغوراشي|Higurashi', 'شيكي|Shiki',
+        'ذا بروميسد نيفرلاند|The Promised Neverland', 'بيرسيرك|Berserk', 'إلفن ليد|Elfen Lied', 'ديفل مان كراي بيبي|Devilman Crybaby', 'سمر تايم ريندرينغ|Summer Time Rendering'
+      ]),
+      mkList('a45', 'أفضل أنميات الذكاء والتخطيط', 'MyAnimeList', 0, false, [
+        'مذكرة الموت|Death Note', 'كود غياس|Code Geass', 'مونستر|Monster', 'كلاس روم أوف ذا إيليت|Classroom of the Elite', 'كايجي|Kaiji',
+        'نو غيم نو لايف|No Game No Life', 'دكتور ستون|Dr Stone', 'موريارتي الوطني|Moriarty the Patriot', 'توموداتشي غيم|Tomodachi Game', 'ذا بروميسد نيفرلاند|The Promised Neverland'
+      ]),
+      mkList('a46', 'أفضل أبطال الأنمي شعبية', 'MyAnimeList', 0, false, [
+        'لوفي|Luffy', 'ناروتو|Naruto', 'غوكو|Goku', 'إيرين|Eren', 'إدوارد إلريك|Edward Elric',
+        'إيتشيغو|Ichigo', 'غون|Gon', 'تانجيرو|Tanjiro', 'ثورفين|Thorfinn', 'سايتاما|Saitama'
+      ]),
+      mkList('a47', 'أفضل منافسين في الأنمي', 'IGN', 0, false, [
+        'فيجيتا|Vegeta', 'ساسكي|Sasuke', 'إل|L', 'باكوغو|Bakugo', 'سيتو كايبا|Seto Kaiba',
+        'هيسوكا|Hisoka', 'رين|Rin', 'كاغياما|Kageyama', 'غارو|Garou', 'سوزاكو|Suzaku'
+      ]),
+      mkList('a48', 'أفضل أنميات الطبخ والطعام', 'MyAnimeList', 0, false, [
+        'فود وورز|Food Wars', 'دانجون ميشي|Delicious in Dungeon', 'كامب فاير كوكينغ|Campfire Cooking', 'توريكو|Toriko', 'ياكيتاتي جابان|Yakitate Japan',
+        'ريستورانت تو أنذر وورلد|Restaurant to Another World', 'إيزاكايا نوبو|Isekai Izakaya', 'سويتنس آند لايتنينغ|Sweetness and Lightning', 'كوكينغ ماستر بوي|Cooking Master Boy', 'سيلفر سبون|Silver Spoon'
+      ]),
+      mkList('a49', 'أفضل أنميات مصاصي الدماء والشياطين', 'AniList', 0, false, [
+        'هيلسينغ ألتيميت|Hellsing Ultimate', 'قاتل الشياطين|Demon Slayer', 'كاسلفينيا|Castlevania', 'سراف أوف ذا إند|Seraph of the End', 'ذا كيس ستادي أوف فانيتاس|Vanitas',
+        'بلو إكسورسيست|Blue Exorcist', 'ديفل مان|Devilman', 'كول أوف ذا نايت|Call of the Night', 'إينوياشا|Inuyasha', 'جوجو|JoJo'
+      ]),
+      mkList('a50', 'أفضل أنميات المغامرة والرحلات', 'MyAnimeList', 0, false, [
+        'ون بيس|One Piece', 'القناص|Hunter x Hunter', 'فريرين|Frieren', 'ميد إن أبيس|Made in Abyss', 'فول ميتال ألكميست|FMAB',
+        'فينلاند ساغا|Vinland Saga', 'جوجو ستارداست كروسيدرز|JoJo', 'دكتور ستون|Dr Stone', 'ماغي|Magi', 'غولدن كاموي|Golden Kamuy'
+      ]),
+      mkList('a51', 'أفضل سيوف وأسلحة في الأنمي', 'IGN', 0, false, [
+        'دراغون سلاير|Dragonslayer', 'زانغيتسو|Zangetsu', 'إنما|Enma', 'إكسكاليبر|Excalibur', 'نيتشيرين|Nichirin',
+        'ساميهادا|Samehada', 'كوساناغي|Kusanagi', 'إيلوسيديتور|Elucidator', 'ديمون سلاير سورد|Demon Slayer Sword', 'تيسايغا|Tessaiga'
+      ]),
+      mkList('a52', 'أفضل شخصيات دكتور ستون', 'AniList', 0, false, [
+        'سينكو|Senku', 'غين|Gen', 'تسوكاسا|Tsukasa', 'كروم|Chrome', 'تايجو|Taiju',
+        'ريوسوي|Ryusui', 'كاسيكي|Kaseki', 'هيوجا|Hyoga', 'أوكيو|Ukyo', 'ستانلي|Stanley'
+      ]),
+      mkList('a53', 'أفضل شخصيات سولو ليفلينغ', 'AniList', 0, false, [
+        'سونغ جين وو|Sung Jinwoo|جين وو', 'إيغريس|Igris', 'بيرو|Beru', 'غو غونهي|Go Gunhee', 'توماس أندريه|Thomas Andre',
+        'تشوي جونغ إن|Choi Jong-In', 'بايك يونهو|Baek Yoonho', 'وو جينشول|Woo Jinchul', 'تانك|Tank', 'أيرون|Iron'
+      ]),
+      mkList('a54', 'أفضل شخصيات طوكيو ريفينجرز', 'AniList', 0, false, [
+        'مايكي|Mikey', 'دراكن|Draken', 'باجي|Baji', 'تشيفويو|Chifuyu', 'تاكيميتشي|Takemichi',
+        'ميتسويا|Mitsuya', 'إيزانا|Izana', 'كازوتورا|Kazutora', 'هانما|Hanma', 'كيساكي|Kisaki'
+      ]),
+      mkList('a55', 'أفضل شخصيات فاير فورس', 'AniList', 0, false, [
+        'شينرا|Shinra', 'بيني مارو|Benimaru', 'آرثر|Arthur', 'أوبي|Obi', 'جوكر|Joker',
+        'شو|Sho', 'ليخت|Licht', 'هينوا|Hinawa', 'تشارون|Charon', 'فولكان|Vulcan'
+      ]),
+      mkList('a56', 'أفضل استوديوهات الأنمي', 'MyAnimeList', 0, false, [
+        'مادهاوس|Madhouse', 'يوفتابل|ufotable', 'مابا|MAPPA', 'ويت ستوديو|Wit Studio', 'كيوتو أنيميشن|Kyoto Animation',
+        'بونز|Bones', 'ستوديو غيبلي|Studio Ghibli', 'برودكشن آي جي|Production IG', 'شافت|Shaft', 'إيه ون بيكتشرز|A-1 Pictures'
+      ]),
+      mkList('a57', 'أفضل شخصيات جوجو JoJo', 'MyAnimeList', 0, false, [
+        'جوتارو كوجو|Jotaro Kujo', 'جوزيف جوستار|Joseph Joestar', 'ديو براندو|Dio Brando', 'جورنو جوفانا|Giorno Giovanna', 'جوسكي هيغاشيكاتا|Josuke',
+        'جوني جوستار|Johnny Joestar', 'جايرو زيبلي|Gyro Zeppeli', 'يوشيكاغي كيرا|Yoshikage Kira', 'برونو بوتشاراتي|Bruno Bucciarati', 'بولناريف|Polnareff'
+      ]),
+      mkList('a58', 'أفضل شخصيات غينتاما', 'MyAnimeList', 0, false, [
+        'غينتوكي|Gintoki', 'هيجيكاتا|Hijikata', 'أوكيتا سوغو|Okita Sougo', 'كاتسورا|Katsura', 'تاكاسوغي|Takasugi',
+        'شينباتشي|Shinpachi', 'كاموي|Kamui', 'كوندو|Kondo', 'هاسيغاوا|Madao', 'ساداهارو|Sadaharu'
+      ]),
+      mkList('a59', 'أفضل شخصيات كينغدوم Kingdom', 'MyAnimeList', 0, false, [
+        'شين|Shin', 'أوكي|Ouki', 'إي سي|Ei Sei', 'كانكي|Kanki', 'أوسين|Ousen',
+        'ريبوكو|Riboku', 'توو|Tou', 'موبو|Moubu', 'رينبا|Renpa', 'ديوك هيو|Duke Hyou'
+      ]),
+      mkList('a60', 'أفضل شخصيات بيرسيرك Berserk', 'MyAnimeList', 0, false, [
+        'غاتس|Guts', 'غريفيث|Griffith', 'فارس الجمجمة|Skull Knight', 'زود|Zodd', 'جودو|Judeau',
+        'باك|Puck', 'سيربيكو|Serpico', 'إيسيدورو|Isidro', 'بيبين|Pippin', 'فويد|Void'
+      ]),
+      mkList('a61', 'أفضل شخصيات مونستر Monster', 'MyAnimeList', 0, false, [
+        'يوهان ليبرت|Johan Liebert', 'الدكتور تينما|Kenzo Tenma', 'فولفغانغ غريمر|Grimmer', 'المحقق لونغي|Lunge', 'ديتر|Dieter',
+        'الدكتور رايخواين|Reichwein', 'فرانز بونابارتا|Franz Bonaparta', 'روبيرتو|Roberto', 'ريتشارد براون|Richard Braun', 'مارتن|Martin'
+      ]),
+      mkList('a62', 'أفضل أنميات الصداقة والعمل الجماعي', 'AniList', 0, false, [
+        'ون بيس|One Piece', 'هايكيو|Haikyuu', 'فايري تيل|Fairy Tail', 'بلاك كلوفر|Black Clover', 'ناروتو|Naruto',
+        'القناص|Hunter x Hunter', 'سلام دانك|Slam Dunk', 'كوروكو نو باسكت|Kuroko no Basket', 'ماي هيرو أكاديميا|My Hero Academia', 'غينتاما|Gintama'
+      ]),
+      mkList('a63', 'أفضل أنميات القوة الخارقة', 'AniList', 0, false, [
+        'ون بانش مان|One Punch Man', 'موب سايكو 100|Mob Psycho 100', 'ماي هيرو أكاديميا|My Hero Academia', 'جوجوتسو كايسن|Jujutsu Kaisen', 'بونغو ستراي دوغز|Bungo Stray Dogs',
+        'فاير فورس|Fire Force', 'سايكي ك|Saiki K', 'شارلوت|Charlotte', 'جوجو|JoJo', 'سولو ليفلينغ|Solo Leveling'
+      ]),
+      mkList('a64', 'أفضل أنميات التسعينات الكلاسيكية', 'MyAnimeList', 0, false, [
+        'كاوبوي بيبوب|Cowboy Bebop', 'نيون جينيسيس إيفانجيليون|Evangelion', 'بيرسيرك 1997|Berserk', 'سلام دانك|Slam Dunk', 'يو يو هاكوشو|Yu Yu Hakusho',
+        'دراغون بول زد|Dragon Ball Z', 'ون بيس|One Piece', 'المحقق كونان|Detective Conan', 'روروني كينشين|Rurouni Kenshin', 'غريت تيتشر أونيزوكا|GTO'
+      ]),
+      mkList('a65', 'أفضل شخصيات شتاينز غيت', 'MyAnimeList', 0, false, [
+        'أوكابي رينتارو|Okabe Rintarou', 'دارو|Daru', 'مستر براون|Mr Braun', 'سوزوها|Suzuha', 'مايوري|Mayuri',
+        'كوريستينا|Kurisu', 'لوكا|Luka', 'مويكا|Moeka', 'فارس|Faris', 'ماهو|Maho'
+      ]),
+
+      // --- 20 SHOP-EXCLUSIVE ANIME LISTS (7-9 COINS) ---
+      mkList('as11', 'أفضل شخصيات سباي x فاميلي', 'AniList', 9, true, [
+        'لويد فورجر|Loid Forger|لويد', 'أنيا فورجر|Anya Forger|انيا', 'يور فورجر|Yor Forger|يور', 'بوند|Bond', 'داميان|Damian',
+        'فرانكي|Franky', 'يوري|Yuri', 'هندرسون|Henderson', 'سيلفيا|Sylvia', 'فيونا|Fiona'
+      ]),
+      mkList('as12', 'أفضل شخصيات فريرين', 'MyAnimeList', 9, true, [
+        'فريرين|Frieren', 'هيميل|Himmel', 'فيرن|Fern', 'ستارك|Stark', 'أيزن|Eisen',
+        'هايتير|Heiter', 'سين|Sein', 'أوبيل|Ubel', 'فلامي|Flamme', 'دينكن|Denken'
+      ]),
+      mkList('as13', 'أفضل شخصيات المحقق كونان', 'MyAnimeList', 9, true, [
+        'كونان|Conan|سينشي', 'كايتو كيد|Kaito Kid', 'أكاي شويتشي|Akai', 'أمورو تورو|Amuro', 'هيجي هاتوري|Heiji',
+        'جين|Gin', 'توغو موري|Mouri', 'الدكتور أغاسا|Agasa', 'تاكاغي|Takagi', 'ماكوتو|Makoto'
+      ]),
+      mkList('as14', 'أفضل شخصيات كود غياس', 'MyAnimeList', 9, true, [
+        'لولوش|Lelouch', 'سوزاكو|Suzaku', 'جيريميا|Jeremiah', 'لويد|Lloyd', 'شنايزل|Schneizel',
+        'تودو|Tohdoh', 'رولو|Rolo', 'ديترهارد|Diethard', 'تشارلز|Charles', 'جينو|Gino'
+      ]),
+      mkList('as15', 'أفضل شخصيات هايكيو', 'AniList', 9, true, [
+        'هيناتا|Hinata', 'كاغياما|Kageyama', 'أويكاوا|Oikawa', 'نيشينويا|Nishinoya', 'بوكوتو|Bokuto',
+        'كينما|Kenma', 'كورو|Kuroo', 'تسوكيشيما|Tsukishima', 'أوشيجيما|Ushijima', 'أتسومو|Atsumu'
+      ]),
+      mkList('as16', 'أفضل شخصيات كاوبوي بيبوب', 'MyAnimeList', 8, true, [
+        'سبايك سبيغل|Spike Spiegel', 'جيت بلاك|Jet Black', 'فيشوس|Vicious', 'آين|Ein', 'إد|Ed',
+        'غرين|Gren', 'أندي|Andy', 'بانش|Punch', 'ماو|Mao', 'فينسنت|Vincent'
+      ]),
+      mkList('as17', 'أفضل شخصيات يو يو هاكوشو', 'MyAnimeList', 8, true, [
+        'يوسكي|Yusuke', 'هيي|Hiei', 'كوراما|Kurama', 'كوابارا|Kuwabara', 'توغورو|Toguro',
+        'سينسوي|Sensui', 'جينكاي|Genkai', 'كوينما|Koenma', 'رايزن|Raizen', 'جين|Jin'
+      ]),
+      mkList('as18', 'أفضل شخصيات موشوكو تينسي', 'AniList', 8, true, [
+        'روديوس|Rudeus', 'أورستيد|Orsted', 'رويجيرد|Ruijerd', 'بول غرايرات|Paul Greyrat', 'كليف|Cliff',
+        'زانوبا|Zanoba', 'باديغادي|Badigadi', 'هيتوغامي|Hitogami', 'غيليان|Ghislaine', 'سولدات|Soldat'
+      ]),
+      mkList('as19', 'أفضل شخصيات ون بانش مان', 'MyAnimeList', 9, true, [
+        'سايتاما|Saitama', 'غارو|Garou', 'جينوس|Genos', 'كينغ|King', 'بانغ|Bang',
+        'مومين رايدر|Mumen Rider', 'بوروس|Boros', 'سونيك|Sonic', 'ب
